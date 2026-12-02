@@ -1,0 +1,317 @@
+\chapter{Marco de Referencia}
+
+En este capítulo se presenta el marco de referencia de la investigación enfocada en el desarrollo de una solución basada en inteligencia artificial para apoyar la supervisión del uso correcto de los equipos de protección personal (EPP). En primer lugar, se describen los antecedentes relacionados con la seguridad laboral, la visión artificial y la detección automatizada de EPP. Posteriormente, se revisan las tecnologías, productos, servicios y desarrollos de propiedad intelectual relacionados con esta problemática. A partir de esta revisión se establece el planteamiento del problema y se justifica la necesidad de desarrollar una alternativa de monitoreo automatizado. Finalmente, se presentan la hipótesis, los objetivos, las metas, las variables, los recursos requeridos, el análisis de riesgos y los alcances y limitaciones que delimitan el proyecto.
+
+\section{Antecedentes}
+
+La automatización de la supervisión de seguridad mediante procesamiento digital de imágenes, visión artificial y aprendizaje profundo ha cobrado relevancia en el ámbito industrial. El uso de cámaras permite obtener información continua de las actividades realizadas en un área de trabajo, mientras que los algoritmos de inteligencia artificial pueden analizar las imágenes para identificar personas, objetos y condiciones asociadas con el cumplimiento de las medidas de seguridad. En particular, la detección automática de EPP se ha estudiado como una herramienta de apoyo para disminuir la dependencia de inspecciones exclusivamente manuales y generar información cuantificable sobre las condiciones observadas \cite{nath2020,ahmed2023,sh17}.
+
+La necesidad de supervisar el uso adecuado de EPP se encuentra relacionada con las disposiciones de seguridad laboral. En México, la NOM-017-STPS-2024 establece los requisitos para la selección, uso y manejo del equipo de protección personal en los centros de trabajo \cite{nom017}. De manera complementaria, organismos internacionales como la Organización Internacional del Trabajo y la Organización Mundial de la Salud han señalado la magnitud de los daños asociados con las condiciones de trabajo inseguras y la importancia de las medidas preventivas \cite{whoilo2021}.
+
+\subsection{Artículos y publicaciones relacionadas}
+
+La literatura puede organizarse en cuatro líneas que corresponden a las decisiones de este proyecto. La primera comprende la detección de EPP en imágenes reales. Nath, Behzadan y Paal analizaron técnicas de aprendizaje profundo para identificar equipos y asociarlos con trabajadores; su validación se concentró en cascos y chalecos \cite{nath2020}. Ahmed et al. estudiaron el reconocimiento de diversos EPP mediante detectores de objetos \cite{ahmed2023}. Ambos trabajos sustentan la selección de un detector visual, pero no establecen el desempeño del prototipo local ni permiten extrapolar resultados a tapones auditivos.
+
+La segunda línea corresponde a los conjuntos de datos. Ahmad y Rahimi introdujeron SH17 para la detección de 17 clases relacionadas con seguridad humana y EPP en manufactura \cite{sh17}. Este recurso permite estudiar la transferencia de conocimiento y la heterogeneidad de clases. Sin embargo, sus etiquetas no necesariamente representan el tipo de tapón auditivo ni las reglas de colocación del escenario propuesto. Los datos externos serán complementarios y deberán revisarse por licencia, compatibilidad semántica y ausencia de duplicados.
+
+La tercera línea se refiere a la arquitectura del detector. Faster R-CNN separa la propuesta de regiones y la clasificación \cite{ren2015}, mientras que YOLO integra la predicción espacial y de clase en una etapa \cite{redmon2016,redmon2016yolo9000}. Las redes piramidales de características integran información de diferentes escalas \cite{fpn}; SAHI propone procesar regiones de una imagen para mejorar la representación de objetos pequeños \cite{sahi}. En el presente estudio estas técnicas fundamentan una comparación controlada entre la imagen completa y una entrada de mayor resolución; el procesamiento por regiones se considerará únicamente si puede implementarse dentro de los recursos previstos.
+
+La cuarta línea comprende el despliegue y la evaluación. Shi et al. describen el procesamiento en el borde como una alternativa para acercar el cómputo a la fuente de datos \cite{shi2016}. La documentación de TensorRT indica que la precisión reducida puede alterar la exactitud numérica y requiere validación \cite{tensorrt}. Padilla et al. distinguen las métricas de detección y sus criterios de correspondencia \cite{padilla2021}. Estos antecedentes permiten definir pruebas reproducibles de precisión, sensibilidad, AP, latencia y cobertura de decisiones.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}XX@{}}\toprule
+Referencia & Aporte & Implicación para el protocolo \\\midrule
+Nath et al. \cite{nath2020} & Detección de EPP y asociación con personas & Diferenciar objeto y cumplimiento \\
+Ahmed et al. \cite{ahmed2023} & Detección de múltiples clases & Evaluar resultados desagregados \\
+Ahmad y Rahimi \cite{sh17} & Datos industriales de 17 clases & Verificar cobertura de clases locales \\
+Lin et al. \cite{fpn}; SAHI \cite{sahi} & Información multiescala y recortes & Estudiar resolución y objetos pequeños \\
+Padilla et al. \cite{padilla2021} & Evaluación de detectores & Fijar correspondencia y umbrales \\
+\bottomrule\end{tabularx}
+\caption{Síntesis de antecedentes y su aplicación. Elaboración propia.}
+\end{table}
+
+En conjunto, las publicaciones demuestran que la detección automatizada de EPP es viable como línea de investigación. El problema no resuelto para este equipo es determinar qué clases se pueden reconocer en una cámara fija con resolución y recursos limitados, qué proporción de observaciones queda sin evidencia suficiente y cuánto error introduce la decisión automática respecto de una referencia humana independiente. El proyecto se orienta a cuantificar esas tres cuestiones, no a afirmar que la tecnología sea inédita.
+
+\subsection{Patentes}
+
+La patente estadounidense US12243317B1, publicada el 4 de marzo de 2025, describe un sistema de monitoreo en tiempo real del cumplimiento de EPP mediante procesamiento de fotogramas y presentación de estadísticas \cite{us12243317b1}. Es pertinente por la integración entre adquisición, inferencia y comunicación de resultados, que se aproxima al esquema general de este proyecto. La investigación propuesta se distingue por su finalidad experimental: analizar la influencia de las condiciones de captura y comparar decisiones con una referencia local. La revisión es un antecedente técnico, no un estudio de libertad de operación ni una afirmación de novedad patentable.
+
+\subsection{Tecnolog\'ias disponibles}
+
+Las tecnologías actuales para detección de EPP se apoyan principalmente en cámaras digitales, algoritmos de visión artificial, redes neuronales y unidades de procesamiento capaces de ejecutar inferencia en tiempos reducidos. Una arquitectura típica puede recibir un flujo de video, seleccionar los cuadros que serán procesados, ejecutar un modelo de detección y posteriormente aplicar reglas de decisión para determinar el cumplimiento. Las arquitecturas de detección de una etapa, como YOLO, fueron diseñadas precisamente para realizar detección directamente sobre la imagen completa y favorecer el procesamiento en tiempo real \cite{redmon2016,redmon2016yolo9000}.
+
+En aplicaciones donde se requiere procesamiento local, las plataformas de cómputo en el borde (\textit{Edge Computing}) permiten reducir la dependencia de servidores externos y disminuir la cantidad de información que debe transmitirse. Plataformas con GPU, como las familias NVIDIA Jetson, pueden utilizar aceleración mediante CUDA y herramientas de optimización para ejecutar modelos de aprendizaje profundo con recursos limitados. También es posible utilizar computadoras convencionales o servidores cuando la aplicación no requiere procesamiento directamente en el punto de captura.
+
+A nivel de software pueden utilizarse bibliotecas de procesamiento de imágenes y aprendizaje automático para realizar tareas como adquisición de video, preprocesamiento, detección de objetos, seguimiento, almacenamiento de resultados y generación de estadísticas. La evaluación del detector debe considerar métricas como precisión, sensibilidad, AP y mAP, ya que cada una describe una característica diferente del desempeño del modelo \cite{padilla2021}. La selección tecnológica deberá realizarse considerando el costo, disponibilidad, facilidad de mantenimiento, tiempo de inferencia, precisión y posibilidad de ampliar el sistema.
+
+\subsection{Productos, procesos y servicios disponibles}
+
+En el mercado existen soluciones comerciales orientadas a la seguridad y salud ocupacional que incorporan cámaras, analítica de video e inteligencia artificial para identificar condiciones inseguras. La existencia de desarrollos patentados para monitoreo de cumplimiento de EPP demuestra que este tipo de arquitectura ya se encuentra en investigación y desarrollo tecnológico \cite{us12243317b1}. Algunas plataformas permiten detectar determinados elementos de EPP, generar alertas y almacenar evidencias para auditorías. También existen servicios de desarrollo de visión artificial que pueden adaptar modelos a escenarios industriales específicos.
+
+A pesar de esta oferta, una solución comercial puede no estar adaptada a las condiciones particulares de una organización. Los requerimientos de privacidad, infraestructura, costo, conectividad, ubicación de las cámaras y tipos específicos de EPP pueden limitar su implementación. Por esta razón, el desarrollo de un prototipo controlado permite estudiar el desempeño de la detección bajo condiciones definidas y establecer las bases para una solución que posteriormente pueda adaptarse a un entorno real.
+
+\section{Planteamiento del problema}
+
+El uso de equipos de protección personal constituye una medida fundamental para reducir la exposición de los trabajadores a diferentes riesgos presentes en los centros de trabajo. La NOM-017-STPS-2024 establece requisitos para la selección, uso y manejo del EPP con el propósito de proteger a las personas trabajadoras frente a factores de riesgo del ambiente laboral \cite{nom017}. Sin embargo, la disponibilidad de EPP no garantiza por sí misma que los trabajadores lo utilicen de manera correcta y constante. La supervisión del cumplimiento puede verse limitada por la extensión del área, el número de trabajadores y la cantidad de eventos que deben vigilarse simultáneamente \cite{nath2020}.
+
+La inspección manual presenta además un carácter puntual. Una persona encargada puede verificar una condición en un momento determinado, pero resulta difícil mantener una observación continua de todas las áreas sin incrementar considerablemente los recursos humanos requeridos. La investigación previa sobre monitoreo automatizado de EPP señala precisamente la necesidad de reducir la carga asociada con la supervisión manual continua \cite{nath2020}. También pueden existir diferencias entre observadores al determinar si un equipo está presente, si se utiliza correctamente o si corresponde a las condiciones de la actividad realizada.
+
+La visión artificial ofrece una alternativa para complementar este proceso mediante el análisis automático de imágenes o video. No obstante, la detección de EPP presenta dificultades asociadas con oclusiones, iluminación, movimiento, distancia, resolución, variación en el diseño de los equipos y presencia de objetos pequeños. Un sistema que identifique únicamente la presencia de un casco, por ejemplo, no necesariamente puede determinar si el trabajador cumple con todos los elementos requeridos.
+
+Por lo anterior, se identifica la necesidad de desarrollar y evaluar una solución basada en inteligencia artificial que permita detectar determinados elementos de EPP y transformar las detecciones en indicadores cuantificables de cumplimiento. El problema de investigación se centra en determinar en qué medida una solución de este tipo puede apoyar la supervisión del uso correcto de EPP y cuáles son las condiciones que afectan su desempeño.
+
+\section{Justificaci\'on}
+
+La presente investigación se justifica desde una perspectiva de seguridad, tecnológica y metodológica. Desde el punto de vista de la seguridad laboral, contar con mecanismos que permitan identificar de manera oportuna la ausencia o uso incorrecto de EPP puede contribuir a fortalecer las actividades de supervisión y prevención. La NOM-017-STPS-2024 establece criterios relacionados con la selección, uso y manejo del EPP, por lo que disponer de herramientas que apoyen la verificación de su cumplimiento puede complementar las actividades establecidas por la organización \cite{nom017}.
+
+Desde el punto de vista tecnológico, la investigación permite estudiar la aplicación de técnicas de inteligencia artificial en un problema concreto de seguridad industrial. La detección de objetos mediante aprendizaje profundo proporciona una metodología para procesar imágenes y obtener indicadores objetivos del desempeño del sistema \cite{nath2020,ahmed2023}. Esto permite pasar de una evaluación exclusivamente cualitativa a una evaluación cuantitativa basada en métricas de detección y cumplimiento \cite{padilla2021}.
+
+La investigación también resulta pertinente porque el desempeño de un modelo de inteligencia artificial depende de las características del conjunto de datos y del entorno donde se utiliza. Las investigaciones sobre EPP han mostrado que la distancia, las condiciones visuales, la disponibilidad de datos anotados y la configuración de las cámaras pueden afectar el desempeño de los detectores \cite{nath2020,sahi,sh17}. Por ello, no es suficiente seleccionar un modelo con buenos resultados generales; es necesario evaluar su comportamiento en las condiciones específicas del problema. El proyecto permitirá analizar métricas como precisión, sensibilidad, puntuación de confianza y mAP, además de relacionarlas con un indicador de cumplimiento \cite{padilla2021}.
+
+Finalmente, desde una perspectiva académica, el proyecto integra conocimientos de inteligencia artificial, procesamiento digital de imágenes, programación, adquisición de datos y seguridad laboral. Los resultados podrán servir como base para trabajos posteriores relacionados con monitoreo automatizado, análisis de riesgos y sistemas inteligentes de apoyo a la seguridad.
+
+\section{Hip\'otesis}
+
+La sensibilidad del detector para lentes, guantes y tapones auditivos será menor que para cascos y chalecos bajo condiciones de baja resolución efectiva, y disminuirá conforme se incremente la distancia o la oclusión. Se espera que incrementar la resolución de entrada mejore la sensibilidad de objetos pequeños, con un costo en latencia.
+
+\textbf{Hipótesis principal de comparación.} En las mismas oportunidades de inspección y contra una referencia adjudicada independiente, el sistema automatizado identificará una proporción mayor de incumplimientos que la inspección manual operativa, sin que aumente la tasa de autorizaciones erróneas. La hipótesis nula establece que no se observa tal mejora. El contraste se realizará mediante diferencias pareadas e intervalos de confianza; una ventaja en detección no implica una reducción causal de accidentes.
+
+\textbf{Hipótesis técnica secundaria.} El motor FP16 reducirá la latencia de inferencia respecto del motor FP32 del mismo modelo y dispositivo, sin pérdida mayor a dos puntos porcentuales de mAP@[.50:.95]. El margen es un criterio experimental propuesto, sujeto a aprobación antes de las pruebas.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar y evaluar una solución basada en inteligencia artificial y visión artificial para la detección de equipos de protección personal y la estimación del porcentaje de cumplimiento de su uso correcto en un entorno de trabajo controlado.
+
+\subsection{Objetivos espec\'ificos}
+
+\begin{enumerate}
+    \item Identificar la normativa de EPP aplicable y analizar técnicas de visión artificial y aprendizaje profundo para su detección en imágenes y video.
+    \item Construir un conjunto de datos representativo y entrenar un modelo de detección de objetos capaz de identificar los elementos de EPP definidos.
+    \item Evaluar el desempeño del modelo con métricas de rendimiento y diseñar una lógica de decisión para calcular el indicador de cumplimiento.
+    \item Implementar un prototipo funcional para supervisión y comparar los resultados con el procedimiento manual de referencia para determinar sus ventajas y limitaciones.
+\end{enumerate}
+
+\section{Metas}
+
+\begin{itemize}
+    \item M1.1: Definir una lista de EPP y condiciones de cumplimiento observadas mediante medios visuales conforme a la normativa.
+    \item M1.2: Identificar las técnicas de visión artificial y aprendizaje profundo aplicables a la detección de EPP.
+    \item M2.1: Integrar un conjunto de datos con imágenes representativas del escenario de estudio y etiquetarlas de acuerdo con las clases definidas.
+    \item M2.2: Obtener un modelo de detección funcional que permita identificar los EPP seleccionados.
+    \item M3.1: Calcular automáticamente indicadores de desempeño del modelo (precisión, sensibilidad, confianza y mAP) y porcentaje de cumplimiento.
+    \item M3.2: Diseñar la lógica de decisión para determinar si una observación cumple con los requisitos de EPP.
+    \item M4.1: Implementar el procesamiento de imágenes o video en un prototipo reproducible.
+    \item M4.2: Documentar las condiciones de prueba, resultados y limitaciones para facilitar futuras mejoras del sistema.
+\end{itemize}
+
+Las metas se consideran de carácter técnico y académico. El proyecto no pretende sustituir las responsabilidades del personal de seguridad ni garantizar por sí mismo la eliminación de accidentes laborales.
+
+\section{Variables}
+
+La unidad de evaluación del cumplimiento será una oportunidad de inspección por persona en una secuencia de prueba, con instante y ventana definidos antes de la captura. Los fotogramas adyacentes no se contabilizarán como personas independientes. Para detección se emplearán las instancias anotadas en imágenes del conjunto de prueba. El porcentaje de cumplimiento real del escenario se fija mediante guiones de prueba; el sistema estima dicho porcentaje, no modifica el comportamiento de los participantes.
+
+\subsection{Variables independientes y de control}
+Los factores experimentales son la distancia $d$, la iluminancia $E$, la oclusión y la resolución de entrada. La precisión numérica FP32/FP16 y el método de supervisión se compararán en pruebas pareadas. El ángulo, el número de personas, el tipo de equipo, los FPS de captura y el umbral de confianza se mantendrán constantes o se registrarán, según el ensayo. El umbral se seleccionará en validación y no se modificará tras observar la prueba final.
+
+\subsection{Variables dependientes y derivadas}
+La sensibilidad por clase y el mAP cuantifican el desempeño del detector. La sensibilidad de incumplimiento, las autorizaciones erróneas, el porcentaje de cumplimiento estimado $C$, la cobertura $Q$ y el error respecto a la referencia evalúan la decisión. La latencia y los FPS efectivos caracterizan la capacidad de ejecución. Las definiciones matemáticas se presentan en el Capítulo 2.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}p{.18\linewidth}X@{}}\toprule
+Variable & Unidad & Medición o fijación \\\midrule
+$d$, distancia & m & Cinta métrica; niveles fijados antes de probar \\
+$E$, iluminancia & lx & Luxómetro en el plano de la persona \\
+Oclusión & categoría & Guion: sin oclusión / parcial \\
+Resolución & píxeles & Tamaño de entrada del modelo \\
+Precisión numérica & categoría & Motor FP32 / FP16 \\
+Método & categoría & IA / inspección manual operativa \\
+$AP_k$, $mAP$ & razón & Correspondencia de cajas por clase e IoU \\
+Sensibilidad & razón & Detecciones correctas entre instancias reales \\
+$C$, $Q$ & \% & Conteo de estados por persona y oportunidad \\
+Error de $C$ & p.p. & Diferencia respecto a referencia \\
+Falsa autorización & \% & Conformes automáticos entre no conformes reales \\
+$T$, FPS & ms, cuadros/s & Marcas de tiempo y conteo de cuadros procesados \\\bottomrule
+\end{tabularx}\caption{Operacionalización de variables.}\label{tab:variables}\end{table}
+
+La información se registrará por clase, configuración y condición de captura. Los resultados de la comparación de métodos se calcularán sobre las mismas oportunidades y no sobre denominadores incompatibles.
+
+\section{Recursos}
+
+Para el desarrollo del proyecto serán necesarios recursos humanos, computacionales, de adquisición de imágenes y de infraestructura. La selección definitiva dependerá de la arquitectura del prototipo y del entorno en el que se realicen las pruebas.
+
+\subsection{Equipo de trabajo}
+
+El equipo de trabajo requerirá conocimientos de programación, procesamiento de imágenes, aprendizaje automático, manejo de bases de datos y seguridad laboral. A continuación, se detallan los perfiles, la distribución de actividades y la asignación de responsabilidades:
+
+\vspace{0.8em}
+
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.38\linewidth}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Perfil / Rol} & \textbf{Conocimientos Requeridos} \\ \hline
+Especialista en IA y Visión por Computadora & Procesamiento de imágenes, aprendizaje automático (\textit{machine learning} / \textit{deep learning}). \\ \hline
+Desarrollador de Software & Programación y manejo de bases de datos. \\ \hline
+Asesor en Seguridad e Higiene Laboral & Normativa y gestión de seguridad laboral (EPP). \\ \hline
+\end{tabularx}
+\caption{Perfiles y conocimientos requeridos para el equipo de trabajo.}
+\label{tab:perfiles}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{N.} & \textbf{Actividad Principal} \\ \hline
+1 & Planeación y documentación de la investigación. \\ \hline
+2 & Preparación y etiquetado de datos. \\ \hline
+3 & Desarrollo y entrenamiento del modelo. \\ \hline
+4 & Implementación del sistema de procesamiento. \\ \hline
+5 & Diseño de pruebas y recopilación de resultados. \\ \hline
+6 & Análisis estadístico y elaboración de conclusiones. \\ \hline
+\end{tabularx}
+\caption{Distribución de actividades del proyecto.}
+\label{tab:actividades}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.45\linewidth}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Actividad} & \textbf{Rol Responsable} \\ \hline
+Planeación y documentación & Equipo de investigación / Documentador \\ \hline
+Preparación y etiquetado de datos & Especialista en IA / Asistente de datos \\ \hline
+Desarrollo y entrenamiento del modelo & Especialista en IA y Visión por Computadora \\ \hline
+Implementación del sistema & Desarrollador de Software \\ \hline
+Diseño de pruebas e integración & Asesor en Seguridad Laboral / Equipo de investigación \\ \hline
+Análisis estadístico y conclusiones & Todo el equipo de trabajo \\ \hline
+\end{tabularx}
+\caption{Asignación de roles por actividad.}
+\label{tab:roles}
+\end{table}
+
+\subsection{Infraestructura}
+
+La infraestructura requerida para el desarrollo del proyecto se organiza en materiales, equipo y presupuesto.
+
+\noindent\textbf{Materiales.}
+\begin{itemize}
+    \item Elementos de EPP considerados en el estudio (cascos, lentes, guantes, tapones auditivos, chalecos, entre otros).
+    \item Cámaras o dispositivos de adquisición de video.
+    \item Cables, soportes y accesorios de instalación.
+    \item Almacenamiento externo para el conjunto de datos.
+\end{itemize}
+
+\noindent\textbf{Equipo.}
+\begin{itemize}
+    \item Computadora para desarrollo y entrenamiento.
+    \item GPU local o plataforma de cómputo en el borde (\textit{Edge Computing}).
+    \item Espacio controlado para realizar las pruebas.
+    \item Dispositivos de medición y calibración de cámara.
+\end{itemize}
+
+\subsection{Presupuesto}
+
+El presupuesto estará compuesto principalmente por los costos de adquisición o disponibilidad de cámaras, equipo de cómputo, almacenamiento, elementos de EPP y accesorios necesarios para la instalación del sistema. En caso de utilizar software de código abierto, no se considerarán costos de licencia, aunque sí deberán contemplarse los recursos computacionales requeridos. El presupuesto definitivo deberá actualizarse con cotizaciones correspondientes a los equipos que finalmente se seleccionen.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Concepto & Cant. & Unitario & Subtotal \\\midrule
+Jetson (kit de desarrollo) & 1 & 8500 & 8500 \\
+Cámara IP y fuente/PoE & 1 & 1800 & 1800 \\
+Red, soportes y cableado & 1 & 900 & 900 \\
+Conjunto de cinco EPP & 1 & 1200 & 1200 \\
+Almacenamiento & 1 & 900 & 900 \\
+Luxómetro y cinta métrica & 1 & 600 & 600 \\
+Salida de demostración y LED & 1 & 350 & 350 \\
+Consumibles & 1 & 400 & 400 \\\midrule
+Subtotal & & & 14650 \\
+Contingencia (10\%) & & & 1465 \\
+Total estimado & & & 16115 \\\bottomrule\end{tabularx}
+\caption{Presupuesto preliminar en MXN; estimaciones de planeación, no cotizaciones.}\end{table}
+El presupuesto supone disponibilidad de una computadora de entrenamiento y del laboratorio; no incluye salarios ni licencias comerciales. Se actualizará cuando se confirme el modelo Jetson y se reciban cotizaciones.
+
+\section{Análisis de riesgos}
+
+El desarrollo e implementación de la solución basada en inteligencia artificial para el monitoreo de Equipo de Protección Personal (EPP) en el proyecto implica diversos riesgos técnicos, operativos y de infraestructura. Con el fin de identificar las causas raíz que pueden derivar en un fallo de detección o en una baja precisión del sistema, se presenta a continuación la descripción de los factores de riesgo principales:
+
+\begin{itemize}
+    \item \textbf{Detecciones incorrectas (Falsos Positivos/Negativos):} Errores en la inferencia del modelo YOLO al clasificar elementos de tamaño reducido o ante oclusiones parciales del personal.
+    \item \textbf{Condiciones de iluminación y ambiente:} Variaciones bruscas de luz, sombras intensas o ambientes industriales con polvo que degradan la calidad del flujo de video.
+    \item \textbf{Infraestructura y Hardware Embebido:} Latencia en el procesamiento Edge (NVIDIA Jetson) o fallas en la conectividad RTSP de las cámaras IP industriales.
+    \item \textbf{Mano de obra y Cumplimiento:} Variabilidad en la postura de los trabajadores o uso inadecuado/desgastado del EPP que dificulte la detección visual.
+\end{itemize}
+
+A continuación, en la Figura~\ref{fig:pescado_riesgos}, se sintetizan las causas potenciales agrupadas mediante el Diagrama de Causa y Efecto (Ishikawa) para el proyecto.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[scale=0.82, transform shape, cause/.style={rectangle, draw, rounded corners, fill=blue!10, align=center, minimum width=2.4cm, font=\scriptsize}]
+
+% Espina principal
+\draw[ultra thick, -latex] (0,0) -- (12.5,0);
+\node[right, fill=red!10, draw, rounded corners, inner sep=5pt, align=center] at (12.5,0) {\textbf{\small Falla en la Detección} \\ \textbf{\small de EPP en el Proyecto}};
+
+% Causas superiores
+\draw[thick] (2,0) -- (1,1.5); 
+\node[cause] at (0,2) {\textbf{Método}\\ \tiny Algoritmo YOLO /\\ \tiny Lógica de decisión};
+
+\draw[thick] (5,0) -- (4,1.5); 
+\node[cause] at (3,2) {\textbf{Maquinaria}\\ \tiny Tarjeta NVIDIA Jetson /\\ \tiny Procesamiento Edge};
+
+\draw[thick] (8,0) -- (7,1.5); 
+\node[cause] at (6,2) {\textbf{Materiales}\\ \tiny Dataset reducido /\\ \tiny Fotos con bajo contraste};
+
+\draw[thick] (11,0) -- (10,1.5); 
+\node[cause] at (9,2) {\textbf{Medición}\\ \tiny Métricas mAP /\\ \tiny Umbral de confianza}; 
+
+% Causas inferiores
+\draw[thick] (2,0) -- (1,-1.5); 
+\node[cause] at (0,-2) {\textbf{Mano de obra}\\ \tiny Oclusión corporal /\\ \tiny Postura del trabajador};
+
+\draw[thick] (5,0) -- (4,-1.5); 
+\node[cause] at (3,-2) {\textbf{Medio ambiente}\\ \tiny Cambios de iluminación /\\ \tiny Polvo y reflejos};
+
+\draw[thick] (8,0) -- (7,-1.5); 
+\node[cause] at (6,-2) {\textbf{Gestión}\\ \tiny Anotación/Etiquetado /\\ \tiny Calibración de reglas};
+
+\draw[thick] (11,0) -- (10,-1.5); 
+\node[cause] at (9,-2) {\textbf{Cámaras / IP}\\ \tiny Red RTSP /\\ \tiny Resolución y FPS};
+\end{tikzpicture}}
+\caption{Diagrama de Ishikawa ajustado a los factores de riesgo del proyecto.}
+\label{fig:pescado_riesgos}
+\end{figure}
+
+Además del análisis causal se propone una evaluación semicuantitativa: probabilidad $P$ e impacto $I$ de 1 (bajo) a 3 (alto), con prioridad $R=PI$. Valores 1--2 son bajos, 3--4 medios y 6--9 altos. Las puntuaciones son estimaciones iniciales, no frecuencias observadas.
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}XcccX@{}}\toprule
+Riesgo & $P$ & $I$ & $R$ & Mitigación \\\midrule
+Tapones no visibles & 3&3&9 & Estado indeterminado y verificación humana \\
+Fuga entre particiones & 2&3&6 & Separar sesiones y personas \\
+Confusión entre personas & 2&3&6 & Asociación por regiones y abstención \\
+Pérdida RTSP & 2&3&6 & Supervisión de flujo y alerta de falla \\
+Exposición de datos & 2&3&6 & Acceso restringido y seudonimización \\
+Sobrecalentamiento & 2&2&4 & Registrar temperatura y modo de potencia \\
+Falta de hardware & 2&2&4 & Pruebas offline; no afirmar desempeño Jetson \\
+\bottomrule\end{tabularx}\caption{Matriz preliminar de riesgos y mitigaciones.}\end{table}
+
+\section{Alcances y limitaciones}
+
+\subsection{Alcances}
+
+El proyecto contempla el diseño, implementación y evaluación de un prototipo capaz de analizar imágenes o video y detectar los elementos de EPP definidos para el escenario de estudio. Asimismo, se contempla la generación de indicadores de desempeño del modelo y el cálculo de un porcentaje de cumplimiento con base en reglas previamente establecidas.
+
+El estudio permitirá identificar las condiciones que favorecen o afectan la detección, comparar diferentes configuraciones del sistema y establecer una metodología reproducible para evaluar una solución de inteligencia artificial aplicada a la supervisión de EPP.
+
+El alcance incluye la evaluación técnica del sistema y su utilidad como herramienta de apoyo para la supervisión. Los resultados podrán servir como referencia para una futura implementación en un entorno industrial con mayor cantidad de cámaras, usuarios y condiciones de operación.
+
+\subsection{Limitaciones}
+
+La solución estará limitada por las características del conjunto de datos y por las condiciones bajo las cuales se entrene y evalúe el modelo. Un modelo desarrollado con imágenes obtenidas en un escenario específico puede presentar una disminución de desempeño cuando se enfrenta a personas, equipos, iluminación, cámaras o entornos diferentes, debido a la variabilidad entre los datos de entrenamiento y las condiciones de aplicación \cite{nath2020,sh17}.
+
+La precisión del sistema también puede verse afectada por oclusiones, movimiento, baja iluminación, resolución insuficiente, objetos pequeños y similitud visual entre los EPP y otros objetos \cite{sahi,nath2020}. Además, la detección visual no permite determinar por sí sola todas las condiciones de uso correcto; algunas características, como el ajuste adecuado o el estado físico del equipo, pueden requerir una inspección adicional, por lo que el resultado automático debe interpretarse dentro de los criterios de evaluación definidos para el estudio \cite{nath2020}.
+
+Finalmente, el porcentaje de cumplimiento calculado por el sistema dependerá de las reglas utilizadas para definir qué constituye una observación conforme. La literatura distingue entre detectar objetos de EPP y razonar si el trabajador cumple las condiciones requeridas, por lo que ambas etapas deben definirse de manera explícita \cite{nath2020,sh17}. Por ello, el indicador deberá interpretarse dentro de las condiciones y criterios establecidos en el protocolo de investigación y no como una medida absoluta de seguridad laboral.
+El interbloqueo se limita a una salida luminosa o simulador de acceso sin conexión a maquinaria ni a vías de evacuación. No se afirmará que el prototipo verifica la totalidad de la NOM ni que reduce la siniestralidad.

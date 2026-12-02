@@ -1,0 +1,83 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Dedicatoria}{\es@scroman {i}}{chapter*.1}%
+\contentsline {chapter}{Agradecimientos}{\es@scroman {ii}}{chapter*.2}%
+\contentsline {chapter}{Resumen}{\es@scroman {iii}}{chapter*.3}%
+\contentsline {chapter}{Abstract}{\es@scroman {iv}}{chapter*.4}%
+\contentsline {chapter}{Índice de figuras}{\es@scroman {viii}}{chapter*.4}%
+\contentsline {chapter}{Índice de tablas}{\es@scroman {ix}}{chapter*.4}%
+\contentsline {chapter}{Nomenclatura}{\es@scroman {x}}{chapter*.5}%
+\contentsline {chapter}{Introducción}{1}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Marco de Referencia}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Antecedentes}{3}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Artículos y publicaciones relacionadas}{4}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Patentes}{5}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Tecnolog\'ias disponibles}{6}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}Productos, procesos y servicios disponibles}{6}{subsection.1.1.4}%
+\contentsline {section}{\numberline {1.2}Planteamiento del problema}{7}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Justificaci\'on}{8}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Hip\'otesis}{9}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Objetivos}{9}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Objetivo general}{9}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Objetivos espec\'ificos}{10}{subsection.1.5.2}%
+\contentsline {section}{\numberline {1.6}Metas}{10}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Variables}{11}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}Variables independientes y de control}{11}{subsection.1.7.1}%
+\contentsline {subsection}{\numberline {1.7.2}Variables dependientes y derivadas}{11}{subsection.1.7.2}%
+\contentsline {section}{\numberline {1.8}Recursos}{12}{section.1.8}%
+\contentsline {subsection}{\numberline {1.8.1}Equipo de trabajo}{12}{subsection.1.8.1}%
+\contentsline {subsection}{\numberline {1.8.2}Infraestructura}{12}{subsection.1.8.2}%
+\contentsline {subsection}{\numberline {1.8.3}Presupuesto}{14}{subsection.1.8.3}%
+\contentsline {section}{\numberline {1.9}Análisis de riesgos}{14}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Alcances y limitaciones}{17}{section.1.10}%
+\contentsline {subsection}{\numberline {1.10.1}Alcances}{17}{subsection.1.10.1}%
+\contentsline {subsection}{\numberline {1.10.2}Limitaciones}{17}{subsection.1.10.2}%
+\contentsline {chapter}{\numberline {2}Marco Teórico}{19}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Seguridad industrial y equipo de protección personal}{19}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Marco normativo y jerarquía de controles}{19}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Criterios visuales de cumplimiento}{20}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Visión artificial y adquisición de imágenes}{20}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Proyección y resolución efectiva}{20}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Captura de video y transporte}{21}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Preprocesamiento y aumento de datos}{21}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Aprendizaje profundo y detección de objetos}{22}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Redes neuronales convolucionales}{22}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Detectores de una y dos etapas}{22}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Objetos pequeños y asociación espacial}{23}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Cómputo en el borde y optimización}{23}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Inferencia local}{23}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Precisión FP32 y FP16}{24}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Modelo temporal del procesamiento}{24}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Métricas de detección y lógica de cumplimiento}{24}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Correspondencia de cajas y métricas por clase}{24}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Formalización de cumplimiento y cobertura}{25}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Evaluación de la decisión y comparación estadística}{26}{subsection.2.5.3}%
+\contentsline {section}{\numberline {2.6}Relación de la teoría con el proyecto}{26}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Desarrollo del proyecto}{27}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Materiales y m\'etodos}{27}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Enfoque y diseño de investigación}{27}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Recursos de Hardware}{28}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Recursos de Software y Librerías}{28}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Fases de desarrollo técnico}{29}{subsection.3.1.4}%
+\contentsline {subsubsection}{Fase 1: Adquisición y Preparación del Conjunto de Datos}{29}{section*.7}%
+\contentsline {subsubsection}{Fase 2: Entrenamiento y Optimización de la Red Neuronal}{29}{section*.8}%
+\contentsline {subsubsection}{Fase 3: Despliegue en Hardware Embebido e Inferencia Edge}{30}{section*.9}%
+\contentsline {subsubsection}{Fase 4: Integración del Sistema de Interbloqueo y Evaluación}{30}{section*.10}%
+\contentsline {section}{\numberline {3.2}Lugar}{30}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Metodolog\'ia}{31}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Meta M1.1: Definición de EPP y condiciones de cumplimiento}{31}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Meta M1.2: Identificación de técnicas de visión artificial y aprendizaje profundo}{32}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Meta M2.1: Integración y etiquetado del conjunto de datos}{32}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Meta M2.2: Obtención del modelo de detección}{32}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Meta M3.1: Cálculo automático de indicadores de desempeño}{33}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Meta M3.2: Diseño de la lógica de decisión}{33}{subsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.3.7}Meta M4.1: Implementación del prototipo reproducible}{34}{subsection.3.3.7}%
+\contentsline {subsection}{\numberline {3.3.8}Meta M4.2: Documentación de pruebas, resultados y limitaciones}{34}{subsection.3.3.8}%
+\contentsline {subsection}{\numberline {3.3.9}Diseño experimental y muestreo}{34}{subsection.3.3.9}%
+\contentsline {subsection}{\numberline {3.3.10}Partición y calidad del conjunto de datos}{36}{subsection.3.3.10}%
+\contentsline {subsection}{\numberline {3.3.11}Comparación con referencia humana y análisis}{36}{subsection.3.3.11}%
+\contentsline {subsection}{\numberline {3.3.12}Privacidad y tratamiento de fallos}{37}{subsection.3.3.12}%
+\contentsline {section}{\numberline {3.4}Cronograma}{37}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Resultados esperados}{38}{section.3.5}%
+\contentsline {chapter}{Bibliografía}{39}{chapter*.11}%
+\contentsline {chapter}{Apéndice}{42}{appendix*.12}%
+\contentsline {chapter}{Glosario}{44}{appendix*.16}%

@@ -1,0 +1,159 @@
+\chapter{Desarrollo del proyecto}
+
+En este capítulo se describe cómo se llevará a cabo la investigación. Primero se presentan los materiales y métodos: el enfoque del estudio, los recursos de hardware y software, y las fases de desarrollo técnico. Después se indica el lugar donde se realizará el trabajo y se detalla la metodología, organizada con las metas definidas en el Capítulo 1 de manera que cada una se apoya en el resultado de la anterior. Por último, se describen los resultados que se espera obtener.
+
+\section{Materiales y m\'etodos}
+
+Esta sección reúne lo que se necesita para realizar el proyecto (materiales) y la forma en que se utilizará (métodos). Los materiales se dividen en recursos de hardware y de software. Los métodos se organizan en cuatro fases consecutivas, que van desde la preparación de los datos hasta la evaluación del prototipo.
+
+\subsection{Enfoque y diseño de investigación}
+
+La investigación tendrá un enfoque cuantitativo, debido a que se obtendrán datos numéricos relacionados con el desempeño del modelo de inteligencia artificial y con el porcentaje de cumplimiento del uso de EPP. El estudio tendrá un componente aplicado y experimental, debido a que se desarrollará y evaluará un prototipo tecnológico bajo condiciones previamente definidas \cite{hernandez2014}.
+
+Para la implementación y evaluación del sistema de visión artificial en el borde (\textit{Edge AI}), se identifican y clasifican los insumos técnicos en componentes de hardware y herramientas de software.
+
+\subsection{Recursos de Hardware}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Unidad de Cómputo en el Borde:} Dispositivo embebido de la serie \textit{NVIDIA Jetson} (Jetson Xavier / Orin), equipado con arquitectura de GPU dedicada para la ejecución de inferencias de redes neuronales convolucionales con baja latencia.
+    \item \textbf{Sistema de Captura de Video:} Cámaras IP de grado industrial habilitadas con protocolo de transmisión RTSP (\textit{Real-Time Streaming Protocol}), capaces de capturar flujos de video a alta resolución (1080p) y tasas de refresco de 30 FPS.
+    \item \textbf{Módulos de Control e Interbloqueo:} Tarjetas de relevadores e interfaces I/O industriales integradas para el envío de señales físicas de control hacia una maqueta de acceso y un indicador luminoso, sin conexión a maquinaria.
+    \item \textbf{Infraestructura de Red:} Cableado estructurado UTP categoría 6 y conmutadores POE (\textit{Power over Ethernet}) para la alimentación y comunicación de los dispositivos de captura.
+    \item \textbf{Equipo de Cómputo para Desarrollo y Entrenamiento:} Computadora con GPU local y almacenamiento externo para el conjunto de datos, utilizada para el etiquetado, el entrenamiento de los modelos y el análisis de resultados.
+    \item \textbf{Elementos de EPP de Prueba:} Cascos, chalecos reflectantes, lentes de protección, guantes y tapones auditivos, utilizados para generar las imágenes y los videos del conjunto de datos y para las pruebas del prototipo.
+\end{itemize}
+
+\subsection{Recursos de Software y Librerías}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Frameworks de Aprendizaje Profundo:} Entornos de desarrollo basados en \textit{PyTorch} y \textit{Ultralytics} para el diseño, entrenamiento y validación de arquitecturas de la familia YOLO (\textit{You Only Look Once}).
+    \item \textbf{Librerías de Visión Artificial:} \textit{OpenCV} para el preprocesamiento de imágenes, ajuste de contraste, operaciones matriciales y recorte de regiones de interés (ROI).
+    \item \textbf{Motor de Optimización e Inferencia:} \textit{NVIDIA TensorRT} para la ejecución en precisión reducida FP16, optimización de capas convolucionales y aceleración del tiempo de inferencia en la GPU embebida.
+    \item \textbf{Herramientas de Decodificación y Streaming:} \textit{NVIDIA DeepStream SDK} y códecs por hardware \textit{NVDEC} para la decodificación eficiente de flujos H.264/H.265 transmitidos vía RTSP.
+    \item \textbf{Plataformas de Etiquetado y Métricas:} Herramientas para la anotación de imágenes y generación de conjuntos de datos (\textit{Roboflow} / \textit{LabelImg}).
+\end{itemize}
+
+\subsection{Fases de desarrollo técnico}
+
+El desarrollo de la investigación se articula mediante una metodología experimental estructurada en cuatro fases consecutivas. Estas fases describen el trabajo técnico; la forma en que se distribuyen en el tiempo y se enlazan entre sí mediante las metas del proyecto se presenta en la sección~\ref{sec:metodologia}.
+
+\subsubsection{Fase 1: Adquisición y Preparación del Conjunto de Datos}
+Se recopilan secuencias de video e imágenes en entornos industriales simulados y, únicamente con autorización, reales bajo diversas condiciones de iluminación y distancia. El conjunto de datos contempla imágenes anotadas para objetos de gran escala (cascos y chalecos reflectantes) y micro-objetos (lentes de protección, guantes y tapones auditivos). Se aplican técnicas de aumento de datos (\textit{Data Augmentation}) como rotaciones, ajustes de brillo y desenfoque para incrementar la robustez de la red ante oclusiones y ruido ambiental.
+
+\subsubsection{Fase 2: Entrenamiento y Optimización de la Red Neuronal}
+Se entrenan modelos convolucionales de una sola etapa \cite{redmon2016} priorizando la detección multiclase de EPP. Una vez obtenido el modelo con mayor precisión, se somete a un proceso de compilación y conversión hacia motores de ejecución optimizados mediante \textit{NVIDIA TensorRT}. Este procedimiento reduce la precisión flotante de los pesos del modelo a formato semi-preciso (FP16), con el objetivo de incrementar los FPS, sujeto a verificar el mAP.
+
+\subsubsection{Fase 3: Despliegue en Hardware Embebido e Inferencia Edge}
+El modelo optimizado se despliega en la plataforma \textit{NVIDIA Jetson}. La arquitectura recibe la señal de video de las cámaras IP mediante canales RTSP, decodifica el flujo mediante \textit{NVDEC} y ejecuta la inferencia localmente sin depender de servidores en la nube \cite{shi2016}. Se analizan únicamente los fotogramas donde se detecta actividad o presencia humana para optimizar el uso de memoria RAM y GPU.
+
+\subsubsection{Fase 4: Integración del Sistema de Interbloqueo y Evaluación}
+Se programa la lógica de control que procesa los resultados de la inferencia. Si el sistema detecta la omisión de algún elemento obligatorio de EPP en la persona analizada, emite de forma inmediata una señal lógica a través de los puertos de salida del dispositivo Edge para activar alertas sonoras/visuales o enviar una señal de bloqueo exclusivamente a la maqueta de acceso. Finalmente, se evalúan las métricas de desempeño ($mAP$, Precisión, Sensibilidad y tiempo de latencia en milisegundos).
+
+\section{Lugar}
+
+El desarrollo experimental del proyecto se llevará a cabo principalmente en las instalaciones del Instituto Tecnológico de Celaya (Tecnológico Nacional de México), en el Departamento de Ingeniería Mecatrónica, ubicado en Celaya, Guanajuato, México.
+
+Las actividades de adquisición de imágenes y video, etiquetado del conjunto de datos, entrenamiento de modelos, optimización con TensorRT y pruebas de inferencia en hardware embebido se realizarán en los laboratorios de cómputo y de sistemas embebidos del departamento, bajo condiciones controladas de iluminación, distancia y ángulo de cámara.
+
+Cuando sea necesario evaluar el comportamiento del sistema en un entorno más representativo, se realizarán pruebas complementarias en espacios industriales simulados o en áreas de trabajo reales de empresas locales con las que se establezcan convenios de colaboración, siempre respetando los protocolos de seguridad y privacidad de datos personales \cite{lfpdp2025}.
+
+\section{Metodolog\'ia}
+\label{sec:metodologia}
+
+La metodología se organiza con las ocho metas definidas en la sección 1.6. Las metas se agrupan en cuatro etapas, una por mes y por objetivo específico, y se encadenan de manera que el resultado de cada meta es el insumo de la siguiente. La Tabla~\ref{tab:metas} resume esta secuencia y a continuación se describe lo que se hará en cada meta.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|p{1.1cm}|p{1.0cm}|p{2.0cm}|X|}
+\hline
+\textbf{Meta} & \textbf{Mes} & \textbf{Fase} & \textbf{Resultado que pasa a la siguiente meta} \\ \hline
+M1.1 & 1 & Preparación & Lista de EPP y criterios de cumplimiento por área. \\ \hline
+M1.2 & 1 & Preparación & Modelo, herramientas y requisitos técnicos seleccionados. \\ \hline
+M2.1 & 2 & Fase 1 & Conjunto de datos etiquetado y dividido en entrenamiento, validación y prueba. \\ \hline
+M2.2 & 2 & Fase 2 & Modelo entrenado y optimizado con TensorRT. \\ \hline
+M3.1 & 3 & Fases 2 y 4 & Métricas del modelo y umbral de confianza seleccionado. \\ \hline
+M3.2 & 3 & Fases 2 y 4 & Lógica de decisión que calcula el porcentaje de cumplimiento. \\ \hline
+M4.1 & 4 & Fases 3 y 4 & Prototipo reproducible en la plataforma Jetson. \\ \hline
+M4.2 & 4 & Fase 4 & Resultados documentados y comparación con la inspección manual. \\ \hline
+\end{tabularx}
+\caption{Secuencia de metas y resultado que cada una entrega a la siguiente.}
+\label{tab:metas}
+\end{table}
+
+\subsection{Meta M1.1: Definición de EPP y condiciones de cumplimiento}
+Se revisará la NOM-017-STPS-2024 \cite{nom017} para seleccionar los EPP que se estudiarán: cascos y chalecos reflectantes (objetos de gran escala), y lentes de protección, guantes y tapones auditivos (objetos de reducida escala). Para cada área o puesto de trabajo del escenario de estudio se definirá qué EPP es obligatorio y qué se considerará evidencia visual de cumplimiento, por ejemplo, el casco colocado sobre la cabeza y el chaleco visible en el torso. Las condiciones que no pueden verificarse por imagen, como el ajuste o el desgaste del equipo, se registrarán como fuera del alcance. El resultado es la lista de clases a detectar y las reglas de cumplimiento, que se utilizarán en la meta M1.2 para elegir la técnica, en la meta M2.1 para etiquetar y en la meta M3.2 para decidir.
+
+\subsection{Meta M1.2: Identificación de técnicas de visión artificial y aprendizaje profundo}
+Con las clases definidas en la meta M1.1, se revisarán las técnicas de visión artificial y aprendizaje profundo aplicables a su detección: detectores de una y de dos etapas \cite{redmon2016,ren2015}, versiones de YOLO \cite{redmon2016yolo9000}, selección de regiones de interés, aumento de datos, optimización con TensorRT y métricas de evaluación. Se compararán según su precisión, velocidad y requisitos de hardware, y se elegirá la familia de modelos, el tamaño de imagen de entrada y las herramientas de software que se utilizarán, considerando que la unidad de cómputo es un dispositivo NVIDIA Jetson. El resultado es una selección técnica justificada. De ella depende el formato de anotación y la resolución de las imágenes de la meta M2.1, así como el modelo que se entrena en la meta M2.2.
+
+\subsection{Meta M2.1: Integración y etiquetado del conjunto de datos}
+Esta meta corresponde a la Fase 1. Se capturarán imágenes y videos en el espacio de pruebas, variando la iluminación, la distancia, el ángulo de la cámara y las oclusiones, y con personas que lleven el EPP completo, incompleto o ninguno. Se extraerán fotogramas y se etiquetarán con cajas delimitadoras para cada una de las clases definidas en la meta M1.1, empleando Roboflow o LabelImg, y se revisará la calidad del etiquetado. Los datos se dividirán en conjuntos de entrenamiento, validación y prueba, cuidando que los fotogramas de un mismo video no queden repartidos entre conjuntos para evitar que el modelo se evalúe con imágenes casi idénticas a las que vio al entrenar. El aumento de datos (véase el Capítulo 2) se aplicará únicamente al conjunto de entrenamiento. El resultado es el conjunto de datos que se usa en la meta M2.2 y cuyo conjunto de prueba se reserva para la evaluación definitiva de la meta M4.2.
+
+\subsection{Meta M2.2: Obtención del modelo de detección}
+Esta meta corresponde a la Fase 2. Con el conjunto de entrenamiento de la meta M2.1, se entrenarán modelos de una sola etapa con PyTorch y Ultralytics, ajustando sus parámetros y comparando configuraciones con el conjunto de validación. Se elegirá el modelo según sensibilidad de las clases pequeñas, mAP y latencia de validación y se convertirá a un motor de TensorRT con precisión FP16 para ejecutarlo en la Jetson. El resultado son los pesos del modelo entrenado y su versión optimizada, que se evalúan en la meta M3.1.
+
+\subsection{Meta M3.1: Cálculo automático de indicadores de desempeño}
+Se programará un procedimiento que ejecute el modelo sobre el conjunto de validación, reservado para selección de parámetros, y calcule automáticamente la precisión, la sensibilidad, la puntuación de confianza, la intersección sobre unión y el mAP (véase el Capítulo 2) \cite{padilla2021}, por clase y en total. Se compararán el modelo original y el optimizado para comprobar que el FP16 no degrada significativamente el mAP, y se analizará el desempeño en objetos grandes y pequeños y en las distintas condiciones de iluminación y distancia. Con estos resultados se elegirá el umbral de confianza con el que se aceptará una detección. Si algún EPP pequeño no se detecta con la confiabilidad necesaria, se regresará a las metas M2.1 y M2.2 para ampliar los datos o ajustar el entrenamiento. El resultado son las métricas del modelo y el umbral de confianza, que determinan qué detecciones llegan a la lógica de la meta M3.2.
+
+\subsection{Meta M3.2: Diseño de la lógica de decisión}
+Con las detecciones que superan el umbral de la meta M3.1, se diseñará la lógica que determina si una observación cumple. Cada EPP detectado se asociará con la persona correspondiente mediante su posición dentro o cerca de la caja de la persona \cite{nath2020,sh17}, y se comparará con la lista de EPP obligatorios definida en la meta M1.1. Se distinguirán conformidad, incumplimiento confirmado e indeterminación conforme a la lógica trivalente del Capítulo 2. Al acumular los cumplimientos y las evaluaciones se calculará el porcentaje de cumplimiento $C$ (ecuación~\ref{eq:cobertura}), y se definirá qué hacer en los casos inciertos, por ejemplo, cuando hay una oclusión parcial. La lógica se validará con casos de prueba y se contrastará con el etiquetado manual. El resultado es un módulo de decisión listo para integrarse en el prototipo de la meta M4.1.
+
+\subsection{Meta M4.1: Implementación del prototipo reproducible}
+Esta meta corresponde a las Fases 3 y 4. Se integrarán en la plataforma Jetson los elementos desarrollados en las metas anteriores: la recepción del video de la cámara IP por RTSP, su decodificación con NVDEC o DeepStream, la selección de los fotogramas donde hay presencia humana, la inferencia con el motor de TensorRT de la meta M2.2, la lógica de la meta M3.2 y la salida de alertas o del pulso de bloqueo hacia el mecanismo de acceso de demostración. También se registrarán los eventos y se documentarán los parámetros y los pasos de instalación para que otra persona pueda reproducir el prototipo. El resultado es un sistema completo que se somete a prueba en la meta M4.2.
+
+\subsection{Meta M4.2: Documentación de pruebas, resultados y limitaciones}
+Se ejecutará el prototipo de la meta M4.1 en el espacio controlado, variando las condiciones definidas (iluminación, distancia, EPP y número de personas), y se registrarán la precisión, la sensibilidad, el mAP, el porcentaje de cumplimiento $C$, la tasa de cuadros por segundo y la latencia en milisegundos. Estos resultados se compararán con el procedimiento manual de referencia, en el que una persona registra el cumplimiento en las mismas secuencias, para determinar las ventajas y limitaciones del sistema y contrastar la hipótesis. Finalmente, se documentarán las condiciones de prueba, los resultados y las limitaciones, así como las mejoras que podrían realizarse en trabajos futuros.
+
+En conjunto, las metas forman una secuencia: las metas M1.1 y M1.2 definen qué se va a detectar y con qué técnica; las metas M2.1 y M2.2 producen el modelo; las metas M3.1 y M3.2 miden su desempeño y lo convierten en una decisión de cumplimiento; y las metas M4.1 y M4.2 lo integran y lo validan. Si una meta no obtiene el resultado que necesita la siguiente, se regresa a la meta anterior para corregirlo antes de continuar.
+
+\subsection{Diseño experimental y muestreo}
+El estudio se dividirá en dos experimentos: desempeño del detector y desempeño operativo de la decisión. En el primero se utilizarán secuencias grabadas, de modo que las configuraciones comparadas reciban exactamente los mismos datos. En el segundo se ejecutará el prototipo integrado y se registrarán resultados por oportunidad de inspección. Las pruebas se realizarán sin exposición a peligros reales; los casos de EPP incompleto serán simulados.
+
+Se propone un diseño factorial de tres distancias, dos condiciones de iluminación y dos niveles de oclusión. Los valores siguientes son parámetros iniciales de planeación, no mediciones del laboratorio. Se verificará la factibilidad durante el piloto y se fijarán antes de abrir el conjunto de prueba. El ángulo será frontal u oblicuo según guion y se registrará; las pruebas con múltiples personas se efectuarán como evaluación complementaria de asociación.
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X@{}}\toprule
+Factor & Niveles propuestos \\\midrule
+Distancia & 1.5, 3 y 5 m \\
+Iluminancia & 150--250 y 400--600 lx \\
+Oclusión & Sin oclusión / parcial predefinida \\
+Entrada & 640 y 960 píxeles de lado \\
+Motor & FP32 y FP16 en el mismo Jetson \\
+Escenarios & EPP completo, falta de uno y faltas múltiples \\
+Repeticiones & 10 oportunidades por combinación física inicial \\\bottomrule\end{tabularx}
+\caption{Factores y niveles iniciales propuestos.}\end{table}
+El producto $3\times2\times2=12$ define doce condiciones físicas. Con diez oportunidades por condición se obtendrían 120 oportunidades iniciales; cada una se procesa con las cuatro combinaciones de resolución y precisión numérica (480 ejecuciones pareadas), sin considerar repeticiones de medición temporal. No son 480 sujetos independientes. Se distribuirán los casos de conformidad y no conformidad entre condiciones; se incluirán instancias suficientes de cada clase, particularmente tapones. El número de participantes dependerá de autorización y disponibilidad; el piloto informará si se requiere ampliar la muestra. Los análisis serán exploratorios si la cantidad de sesiones independientes no permite estimaciones precisas.
+
+Como referencia de planeación, para una proporción estimada con observaciones independientes, $n\approx z_{0.975}^2p(1-p)/e^2$. Para $p=0.5$ y $e=0.10$ se obtienen 97 observaciones independientes como aproximación; la correlación por persona o sesión y el análisis por clase pueden exigir más. Por tanto, la meta de 120 oportunidades no garantiza precisión de diez puntos en todos los estratos. La muestra no se presentará como representativa de todas las industrias.
+
+\subsection{Partición y calidad del conjunto de datos}
+Se propone inicialmente una partición 70/15/15 de entrenamiento, validación y prueba por grupos de participantes y sesiones, no por fotogramas al azar. Se priorizará que cada grupo sea exclusivo de una partición y que las cinco clases estén representadas. Los datos públicos se utilizarán exclusivamente con licencia compatible, tras verificar correspondencia de etiquetas; el conjunto final de prueba local permanecerá independiente. Se definirán seis clases de detección (persona y cinco EPP), además de campos de estado y visibilidad en el manifiesto de anotación. Una segunda persona revisará una muestra de anotaciones y se resolverán discrepancias antes de entrenar. Si la evidencia de tapones es insuficiente, se informará esa limitación y no se simulará una detección confiable.
+
+\subsection{Comparación con referencia humana y análisis}
+Dos anotadores establecerán de manera independiente el estado por requisito y oportunidad a partir de las secuencias y, cuando sea pertinente, de una verificación presencial del guion. Las discrepancias serán adjudicadas antes de conocer la salida del algoritmo. Una tercera observación operativa, sin acceso a las etiquetas ni a las predicciones, evaluará los mismos instantes bajo un tiempo previamente fijado. El método automatizado se evaluará con la misma ventana de decisión. Así se evita utilizar como comparador la misma evaluación que define la verdad de referencia. Si no se dispone de observadores separados, solo se informará concordancia con la referencia, no superioridad sobre la inspección manual.
+
+Se conservarán matrices de decisión de tres estados, métricas por clase y estrato, diferencias pareadas e intervalos por remuestreo de grupos. Se calculará el error del indicador $C$ junto con cobertura y falsa autorización. Para FP16 se verificará la diferencia de mAP respecto al margen propuesto de dos puntos porcentuales; se reportará la incertidumbre. Para latencia se realizarán calentamiento y al menos tres corridas por configuración, registrando modo de potencia, temperatura, resolución y versión de software. Se reportarán mediana, percentil 95 y FPS efectivos. Como objetivo operativo preliminar se propone una decisión dentro de 500 ms desde recepción de evidencia suficiente y sin acumular video obsoleto; no constituye un límite de seguridad certificado.
+
+\subsection{Privacidad y tratamiento de fallos}
+Se solicitará autorización institucional y participación voluntaria antes de capturar imágenes. Se delimitará el responsable del tratamiento, finalidad, acceso, conservación y eliminación conforme al régimen aplicable; la ley federal de datos en posesión de particulares será pertinente cuando corresponda a dicho responsable \cite{lfpdp2025}. No se utilizará reconocimiento facial ni se publicarán imágenes identificables sin autorización. Los identificadores serán seudónimos y los registros de evaluación se conservarán separados de los datos de identidad.
+
+La interfaz de demostración distinguirá los tres estados y las fallas de conexión. En ausencia de video reciente, detección ambigua o equipo no observable, no se emitirá autorización automática; se registrará el incidente para revisión humana. Las pruebas de falla se realizarán desconectando el flujo o simulando entradas en una maqueta, nunca provocando condiciones de riesgo en maquinaria. La salida del prototipo no es un dispositivo de seguridad funcional.
+
+\section{Cronograma}
+El proyecto conserva la duración de cuatro meses del planteamiento original, equivalentes a 16 semanas de trabajo. El cronograma se expresa en semanas relativas al inicio autorizado; no presupone fechas institucionales confirmadas.
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}\toprule
+Actividad & Sem. 1--4 & 5--8 & 9--12 & 13--16 \\\midrule
+M1.1 Normativa y criterios & $\bullet$&&&\\
+M1.2 Selección técnica y piloto & $\bullet$&&&\\
+M2.1 Captura, anotación y partición &&$\bullet$&&\\
+M2.2 Entrenamiento y motores &&$\bullet$&$\bullet$&\\
+M3.1 Validación y umbrales &&&$\bullet$&\\
+M3.2 Reglas y pruebas unitarias &&&$\bullet$&\\
+M4.1 Integración en Jetson &&&$\bullet$&$\bullet$\\
+M4.2 Prueba final, análisis y reporte &&&&$\bullet$\\
+\bottomrule\end{tabularx}\caption{Cronograma propuesto por bloques de cuatro semanas.}\end{table}
+Los hitos son: criterios y diseño congelados al final de la semana 4; conjunto anotado al finalizar la semana 8; configuración y lógica congeladas en la semana 12; evaluación independiente y documentación en la semana 16. Si el piloto exige modificar niveles o tamaños de muestra, el cambio se registrará antes de la prueba final.
+
+\section{Resultados esperados}
+
+Se espera obtener un prototipo funcional de sistema de visión artificial basado en arquitecturas YOLO optimizadas para cómputo en el borde (Edge AI), capaz de detectar en tiempo real los elementos de Equipo de Protección Personal definidos (cascos, lentes de seguridad, guantes, tapones auditivos y chalecos) bajo condiciones controladas de laboratorio e industriales simuladas. Se buscará que el sistema genere de forma automática indicadores cuantitativos de desempeño del modelo (mAP, precisión, sensibilidad y latencia de inferencia) y un porcentaje de cumplimiento del uso correcto de EPP, permitiendo comparar de manera objetiva la supervisión automatizada frente al método de inspección manual. Como resultado final se documentarán las condiciones que favorecen o limitan la detección, las reglas de lógica de señalización de demostración evaluadas y una metodología reproducible que sirva de base para futuras implementaciones en entornos industriales reales.
+Se entregarán el manifiesto de datos, los pesos y configuraciones permitidos por las licencias, un registro de las pruebas, tablas por clase y condición, y el análisis de los intervalos de incertidumbre. Si los resultados contradicen las hipótesis, se documentará la evidencia sin sustituirla por valores esperados.

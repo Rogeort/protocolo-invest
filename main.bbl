@@ -1,0 +1,919 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{niosh}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=9db56b4b989fab1ffc409c43ef24d401}{%
+           family={{National Institute for Occupational Safety and Health}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{9db56b4b989fab1ffc409c43ef24d401}
+      \strng{fullhash}{9db56b4b989fab1ffc409c43ef24d401}
+      \strng{fullhashraw}{9db56b4b989fab1ffc409c43ef24d401}
+      \strng{bibnamehash}{9db56b4b989fab1ffc409c43ef24d401}
+      \strng{authorbibnamehash}{9db56b4b989fab1ffc409c43ef24d401}
+      \strng{authornamehash}{9db56b4b989fab1ffc409c43ef24d401}
+      \strng{authorfullhash}{9db56b4b989fab1ffc409c43ef24d401}
+      \strng{authorfullhashraw}{9db56b4b989fab1ffc409c43ef24d401}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Hierarchy of Controls}
+      \verb{urlraw}
+      \verb https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html
+      \endverb
+      \verb{url}
+      \verb https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html
+      \endverb
+    \endentry
+    \entry{nom017}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=c4427852f4d58355f50c72517f6b1a73}{%
+           family={{Secretaría del Trabajo y Previsión Social}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Diario Oficial de la Federación}%
+      }
+      \strng{namehash}{c4427852f4d58355f50c72517f6b1a73}
+      \strng{fullhash}{c4427852f4d58355f50c72517f6b1a73}
+      \strng{fullhashraw}{c4427852f4d58355f50c72517f6b1a73}
+      \strng{bibnamehash}{c4427852f4d58355f50c72517f6b1a73}
+      \strng{authorbibnamehash}{c4427852f4d58355f50c72517f6b1a73}
+      \strng{authornamehash}{c4427852f4d58355f50c72517f6b1a73}
+      \strng{authorfullhash}{c4427852f4d58355f50c72517f6b1a73}
+      \strng{authorfullhashraw}{c4427852f4d58355f50c72517f6b1a73}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{month}{3}
+      \field{title}{{NOM-017-STPS-2024}, Equipo de protección personal---Selección, uso y manejo en los centros de trabajo}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \verb{urlraw}
+      \verb https://sidof.segob.gob.mx/notas/5753280
+      \endverb
+      \verb{url}
+      \verb https://sidof.segob.gob.mx/notas/5753280
+      \endverb
+    \endentry
+    \entry{nath2020}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=f844b620fea33cd4929169bb274e50e7}{%
+           family={Nath},
+           familyi={N\bibinitperiod},
+           given={Nipun\bibnamedelima D.},
+           giveni={N\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=e9aa5dfe1c8fd437f7ef92f60f214439}{%
+           family={Behzadan},
+           familyi={B\bibinitperiod},
+           given={Amir\bibnamedelima H.},
+           giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=3f61985d117032b5200fa0cb0f53a963}{%
+           family={Paal},
+           familyi={P\bibinitperiod},
+           given={Stephanie\bibnamedelima G.},
+           giveni={S\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{aa02b6790f36207b6d466d680dede85d}
+      \strng{fullhash}{3543451770f798332fc2166775764d2e}
+      \strng{fullhashraw}{3543451770f798332fc2166775764d2e}
+      \strng{bibnamehash}{3543451770f798332fc2166775764d2e}
+      \strng{authorbibnamehash}{3543451770f798332fc2166775764d2e}
+      \strng{authornamehash}{aa02b6790f36207b6d466d680dede85d}
+      \strng{authorfullhash}{3543451770f798332fc2166775764d2e}
+      \strng{authorfullhashraw}{3543451770f798332fc2166775764d2e}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Automation in Construction}
+      \field{title}{Deep learning for site safety: Real-time detection of personal protective equipment}
+      \field{volume}{112}
+      \field{year}{2020}
+      \field{pages}{103085}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.autcon.2020.103085
+      \endverb
+    \endentry
+    \entry{sh17}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=dcfa235d550ed627296515c39fc8356e}{%
+           family={Ahmad},
+           familyi={A\bibinitperiod},
+           given={Hafiz\bibnamedelima Mughees},
+           giveni={H\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=306d193d7f058f7b1ba6057dd87300af}{%
+           family={Rahimi},
+           familyi={R\bibinitperiod},
+           given={Afshin},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \strng{fullhash}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \strng{fullhashraw}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \strng{bibnamehash}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \strng{authorbibnamehash}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \strng{authornamehash}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \strng{authorfullhash}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \strng{authorfullhashraw}{84e254b4c9fd7a0e73abeb813a7ad359}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Safety Science and Resilience}
+      \field{title}{{SH17}: A dataset for human safety and personal protective equipment detection in manufacturing industry}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.1016/j.jnlssr.2024.09.002
+      \endverb
+    \endentry
+    \entry{fpn}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=08f925fe4692d130a1d7cb7d94483351}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Tsung-Yi},
+           giveni={T\bibinithyphendelim Y\bibinitperiod}}}%
+        {{hash=ecd149fdcb3e0503881d49e545744c3d}{%
+           family={Dollár},
+           familyi={D\bibinitperiod},
+           given={Piotr},
+           giveni={P\bibinitperiod}}}%
+        {{hash=bd5dadbe57bedc5957c19a3154c4d424}{%
+           family={Girshick},
+           familyi={G\bibinitperiod},
+           given={Ross},
+           giveni={R\bibinitperiod}}}%
+        {{hash=6b4b60e909e78633945f3f9c9dc83e01}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Kaiming},
+           giveni={K\bibinitperiod}}}%
+        {{hash=9cadf8ca1dd9b5f5a830ba2059b2517f}{%
+           family={Hariharan},
+           familyi={H\bibinitperiod},
+           given={Bharath},
+           giveni={B\bibinitperiod}}}%
+        {{hash=044d1db5259b74e4975282f599d8e767}{%
+           family={Belongie},
+           familyi={B\bibinitperiod},
+           given={Serge},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{fullhash}{407b643cc48d7ba78686be05e508bfa5}
+      \strng{fullhashraw}{407b643cc48d7ba78686be05e508bfa5}
+      \strng{bibnamehash}{407b643cc48d7ba78686be05e508bfa5}
+      \strng{authorbibnamehash}{407b643cc48d7ba78686be05e508bfa5}
+      \strng{authornamehash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{authorfullhash}{407b643cc48d7ba78686be05e508bfa5}
+      \strng{authorfullhashraw}{407b643cc48d7ba78686be05e508bfa5}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{IEEE Conference on Computer Vision and Pattern Recognition}
+      \field{title}{Feature Pyramid Networks for Object Detection}
+      \field{year}{2017}
+      \verb{doi}
+      \verb 10.1109/CVPR.2017.106
+      \endverb
+    \endentry
+    \entry{sahi}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=f6c6a71bff43788245f168246ee6fab3}{%
+           family={Akyon},
+           familyi={A\bibinitperiod},
+           given={Fatih\bibnamedelima Cagatay},
+           giveni={F\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=5af2df641ef92dec032de82db606d9d5}{%
+           family={Altinuc},
+           familyi={A\bibinitperiod},
+           given={Sinan\bibnamedelima Onur},
+           giveni={S\bibinitperiod\bibinitdelim O\bibinitperiod}}}%
+        {{hash=ba2279a26adee756a22f535e961309fc}{%
+           family={Temizel},
+           familyi={T\bibinitperiod},
+           given={Alptekin},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{338787374e09f8c4df6bf2d88ad83191}
+      \strng{fullhash}{4a7ae8948726135fdd8e1a1741cfa4c2}
+      \strng{fullhashraw}{4a7ae8948726135fdd8e1a1741cfa4c2}
+      \strng{bibnamehash}{4a7ae8948726135fdd8e1a1741cfa4c2}
+      \strng{authorbibnamehash}{4a7ae8948726135fdd8e1a1741cfa4c2}
+      \strng{authornamehash}{338787374e09f8c4df6bf2d88ad83191}
+      \strng{authorfullhash}{4a7ae8948726135fdd8e1a1741cfa4c2}
+      \strng{authorfullhashraw}{4a7ae8948726135fdd8e1a1741cfa4c2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{IEEE International Conference on Image Processing}
+      \field{title}{Slicing Aided Hyper Inference and Fine-Tuning for Small Object Detection}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.1109/ICIP46576.2022.9897990
+      \endverb
+    \endentry
+    \entry{ahmed2023}{article}{}{}
+      \name{author}{11}{}{%
+        {{hash=6a869e2ef5de04d40030c153a17bd4f4}{%
+           family={Ahmed},
+           familyi={A\bibinitperiod},
+           given={Mohammed\bibnamedelimb Imran\bibnamedelima Basheer},
+           giveni={M\bibinitperiod\bibinitdelim I\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=5fc2ab5c96ddcc3a4befb91a441d30db}{%
+           family={Saraireh},
+           familyi={S\bibinitperiod},
+           given={Linah},
+           giveni={L\bibinitperiod}}}%
+        {{hash=ad8bf5ad1f79aef00c82ef8a7b56f27a}{%
+           family={Rahman},
+           familyi={R\bibinitperiod},
+           given={Atta},
+           giveni={A\bibinitperiod}}}%
+        {{hash=ba61744e953253f85801dce1950c533e}{%
+           family={Al-Qarawi},
+           familyi={A\bibinithyphendelim Q\bibinitperiod},
+           given={Seba},
+           giveni={S\bibinitperiod}}}%
+        {{hash=6d17bea534f00232cd1392f663f62b56}{%
+           family={Mhran},
+           familyi={M\bibinitperiod},
+           given={Afnan},
+           giveni={A\bibinitperiod}}}%
+        {{hash=30b474596ed9aaa59e852f24a0cbf216}{%
+           family={Al-Jalaoud},
+           familyi={A\bibinithyphendelim J\bibinitperiod},
+           given={Joud},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ebc822f9d33e239f636642cbafcd81ee}{%
+           family={Al-Mudaifer},
+           familyi={A\bibinithyphendelim M\bibinitperiod},
+           given={Danah},
+           giveni={D\bibinitperiod}}}%
+        {{hash=d065c3eb55441c5b7f6c057979a86d30}{%
+           family={Al-Haidar},
+           familyi={A\bibinithyphendelim H\bibinitperiod},
+           given={Fayrouz},
+           giveni={F\bibinitperiod}}}%
+        {{hash=94c301e8c757e95556a8dd0cde386764}{%
+           family={AlKhulaifi},
+           familyi={A\bibinitperiod},
+           given={Dania},
+           giveni={D\bibinitperiod}}}%
+        {{hash=0222ab1cad839004c73f48c5128a934d}{%
+           family={Youldash},
+           familyi={Y\bibinitperiod},
+           given={Mustafa},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9e44a9ae52a5e17e9245c241cc7b732b}{%
+           family={Gollapalli},
+           familyi={G\bibinitperiod},
+           given={Mohammed},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{e21e4aad64f389c18c5d32cfb4f86946}
+      \strng{fullhash}{faeb62837a12f1bb8e5f3e3c608b5bca}
+      \strng{fullhashraw}{faeb62837a12f1bb8e5f3e3c608b5bca}
+      \strng{bibnamehash}{e21e4aad64f389c18c5d32cfb4f86946}
+      \strng{authorbibnamehash}{e21e4aad64f389c18c5d32cfb4f86946}
+      \strng{authornamehash}{e21e4aad64f389c18c5d32cfb4f86946}
+      \strng{authorfullhash}{faeb62837a12f1bb8e5f3e3c608b5bca}
+      \strng{authorfullhashraw}{faeb62837a12f1bb8e5f3e3c608b5bca}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sustainability}
+      \field{number}{18}
+      \field{title}{Personal Protective Equipment Detection: A Deep-Learning-Based Sustainable Approach}
+      \field{volume}{15}
+      \field{year}{2023}
+      \field{pages}{13990}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/su151813990
+      \endverb
+    \endentry
+    \entry{whoilo2021}{report}{}{}
+      \name{author}{2}{}{%
+        {{hash=531217507bec092b6ec36c0f78f46736}{%
+           family={{World Health Organization}},
+           familyi={W\bibinitperiod}}}%
+        {{hash=4c71304c785ea61a4cc5e87929348719}{%
+           family={{International Labour Organization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {WHO}%
+        {ILO}%
+      }
+      \strng{namehash}{b9d30d8042114c7cb325a0f61e57a07c}
+      \strng{fullhash}{b9d30d8042114c7cb325a0f61e57a07c}
+      \strng{fullhashraw}{b9d30d8042114c7cb325a0f61e57a07c}
+      \strng{bibnamehash}{b9d30d8042114c7cb325a0f61e57a07c}
+      \strng{authorbibnamehash}{b9d30d8042114c7cb325a0f61e57a07c}
+      \strng{authornamehash}{b9d30d8042114c7cb325a0f61e57a07c}
+      \strng{authorfullhash}{b9d30d8042114c7cb325a0f61e57a07c}
+      \strng{authorfullhashraw}{b9d30d8042114c7cb325a0f61e57a07c}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{WHO/ILO joint estimates of the work-related burden of disease and injury, 2000--2016: Global monitoring report}
+      \field{year}{2021}
+      \verb{urlraw}
+      \verb https://www.who.int/publications/i/item/9789240034945
+      \endverb
+      \verb{url}
+      \verb https://www.who.int/publications/i/item/9789240034945
+      \endverb
+    \endentry
+    \entry{ren2015}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=bb295293acacd54387339079ebbe4ead}{%
+           family={Ren},
+           familyi={R\bibinitperiod},
+           given={Shaoqing},
+           giveni={S\bibinitperiod}}}%
+        {{hash=6b4b60e909e78633945f3f9c9dc83e01}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Kaiming},
+           giveni={K\bibinitperiod}}}%
+        {{hash=bd5dadbe57bedc5957c19a3154c4d424}{%
+           family={Girshick},
+           familyi={G\bibinitperiod},
+           given={Ross},
+           giveni={R\bibinitperiod}}}%
+        {{hash=f85751488058842b5777c7b4074077b5}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{f086ca4da3e532e8a41cb758ea461825}
+      \strng{fullhash}{008a132af3e2d4ff15eb01a8fb4b005c}
+      \strng{fullhashraw}{008a132af3e2d4ff15eb01a8fb4b005c}
+      \strng{bibnamehash}{008a132af3e2d4ff15eb01a8fb4b005c}
+      \strng{authorbibnamehash}{008a132af3e2d4ff15eb01a8fb4b005c}
+      \strng{authornamehash}{f086ca4da3e532e8a41cb758ea461825}
+      \strng{authorfullhash}{008a132af3e2d4ff15eb01a8fb4b005c}
+      \strng{authorfullhashraw}{008a132af3e2d4ff15eb01a8fb4b005c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Faster {R-CNN}: Towards Real-Time Object Detection with Region Proposal Networks}
+      \field{volume}{28}
+      \field{year}{2015}
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1506.01497
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1506.01497
+      \endverb
+    \endentry
+    \entry{redmon2016}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=99bced2e56a5253f3fe98a5f04e6d9b2}{%
+           family={Redmon},
+           familyi={R\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=05ca9f19da9ecbd2def4e5514f8043c8}{%
+           family={Divvala},
+           familyi={D\bibinitperiod},
+           given={Santosh},
+           giveni={S\bibinitperiod}}}%
+        {{hash=bd5dadbe57bedc5957c19a3154c4d424}{%
+           family={Girshick},
+           familyi={G\bibinitperiod},
+           given={Ross},
+           giveni={R\bibinitperiod}}}%
+        {{hash=396c6ddedb6f986906fc3e4994d19974}{%
+           family={Farhadi},
+           familyi={F\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{e1203a0044715040adeb8c5079ee645a}
+      \strng{fullhash}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{fullhashraw}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{bibnamehash}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{authorbibnamehash}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{authornamehash}{e1203a0044715040adeb8c5079ee645a}
+      \strng{authorfullhash}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{authorfullhashraw}{b5530443e433a4da53dbe3cf155225b4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{IEEE Conference on Computer Vision and Pattern Recognition}
+      \field{title}{You Only Look Once: Unified, Real-Time Object Detection}
+      \field{year}{2016}
+      \field{pages}{779\bibrangedash 788}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/CVPR.2016.91
+      \endverb
+    \endentry
+    \entry{redmon2016yolo9000}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=99bced2e56a5253f3fe98a5f04e6d9b2}{%
+           family={Redmon},
+           familyi={R\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=396c6ddedb6f986906fc3e4994d19974}{%
+           family={Farhadi},
+           familyi={F\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{e3b480c56f52be95ad68ce67e9708174}
+      \strng{fullhash}{e3b480c56f52be95ad68ce67e9708174}
+      \strng{fullhashraw}{e3b480c56f52be95ad68ce67e9708174}
+      \strng{bibnamehash}{e3b480c56f52be95ad68ce67e9708174}
+      \strng{authorbibnamehash}{e3b480c56f52be95ad68ce67e9708174}
+      \strng{authornamehash}{e3b480c56f52be95ad68ce67e9708174}
+      \strng{authorfullhash}{e3b480c56f52be95ad68ce67e9708174}
+      \strng{authorfullhashraw}{e3b480c56f52be95ad68ce67e9708174}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{IEEE Conference on Computer Vision and Pattern Recognition}
+      \field{title}{{YOLO9000}: Better, Faster, Stronger}
+      \field{year}{2017}
+      \verb{doi}
+      \verb 10.1109/CVPR.2017.690
+      \endverb
+    \endentry
+    \entry{shi2016}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=f41bbc46c4cca943fa2a0c3bf70c8a04}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Weisong},
+           giveni={W\bibinitperiod}}}%
+        {{hash=9c40aa498e849f7f722883a4ae1fb336}{%
+           family={Cao},
+           familyi={C\bibinitperiod},
+           given={Jie},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fb6b65d4ecc7f7a867429776d35c7be7}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Quan},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=3753f139bbd88a53924ae0bdf3bafb76}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Youhuizi},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e8e9d96c392da7b022a5897d8c64ca3c}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Lanyu},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{b13d56fe65b8052396f26390274b4978}
+      \strng{fullhash}{9eda1f9615db9420697f36712b056545}
+      \strng{fullhashraw}{9eda1f9615db9420697f36712b056545}
+      \strng{bibnamehash}{9eda1f9615db9420697f36712b056545}
+      \strng{authorbibnamehash}{9eda1f9615db9420697f36712b056545}
+      \strng{authornamehash}{b13d56fe65b8052396f26390274b4978}
+      \strng{authorfullhash}{9eda1f9615db9420697f36712b056545}
+      \strng{authorfullhashraw}{9eda1f9615db9420697f36712b056545}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Internet of Things Journal}
+      \field{number}{5}
+      \field{title}{Edge Computing: Vision and Challenges}
+      \field{volume}{3}
+      \field{year}{2016}
+      \field{pages}{637\bibrangedash 646}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/JIOT.2016.2579198
+      \endverb
+    \endentry
+    \entry{tensorrt}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=a2fe9051fe051f819bd739ef3e340377}{%
+           family={{NVIDIA}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{fullhash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{fullhashraw}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{bibnamehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authorbibnamehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authornamehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authorfullhash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authorfullhashraw}{a2fe9051fe051f819bd739ef3e340377}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{TensorRT: Accuracy Considerations}
+      \verb{urlraw}
+      \verb https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/accuracy-considerations.html
+      \endverb
+      \verb{url}
+      \verb https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/accuracy-considerations.html
+      \endverb
+    \endentry
+    \entry{padilla2021}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=d115bdfa8f1fff2c9e1d606791bfae43}{%
+           family={Padilla},
+           familyi={P\bibinitperiod},
+           given={Rafael},
+           giveni={R\bibinitperiod}}}%
+        {{hash=f399a6c9c0fe041e9bc2a15a222410bd}{%
+           family={Passos},
+           familyi={P\bibinitperiod},
+           given={Wesley\bibnamedelima L.},
+           giveni={W\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=58d1e8adb51657a8c2382bf8d64903b3}{%
+           family={Dias},
+           familyi={D\bibinitperiod},
+           given={Thadeu\bibnamedelimb L.\bibnamedelimi B.},
+           giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=95aaf141d71f5e22acc646c5a2f162fc}{%
+           family={Netto},
+           familyi={N\bibinitperiod},
+           given={Sergio\bibnamedelima L.},
+           giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=e2d66730cb151eef9a7646388bb6d643}{%
+           family={Silva},
+           familyi={S\bibinitperiod},
+           given={Eduardo\bibnamedelimb A.\bibnamedelimi B.},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim B\bibinitperiod},
+           prefix={da},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \strng{namehash}{22802a54cdf2e58c14ac1eee2439077c}
+      \strng{fullhash}{abb476dd76327920670c004d9264711c}
+      \strng{fullhashraw}{abb476dd76327920670c004d9264711c}
+      \strng{bibnamehash}{abb476dd76327920670c004d9264711c}
+      \strng{authorbibnamehash}{abb476dd76327920670c004d9264711c}
+      \strng{authornamehash}{22802a54cdf2e58c14ac1eee2439077c}
+      \strng{authorfullhash}{abb476dd76327920670c004d9264711c}
+      \strng{authorfullhashraw}{abb476dd76327920670c004d9264711c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Electronics}
+      \field{number}{3}
+      \field{title}{A Comparative Analysis of Object Detection Metrics with a Companion Open-Source Toolkit}
+      \field{volume}{10}
+      \field{year}{2021}
+      \field{pages}{279}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/electronics10030279
+      \endverb
+    \endentry
+    \entry{us12243317b1}{patent}{}{}
+      \name{author}{6}{}{%
+        {{hash=25dc6f9eaddbe12295af44eb8f97db19}{%
+           family={Al-Azani},
+           familyi={A\bibinithyphendelim A\bibinitperiod},
+           given={Sadam},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3c1ce4e6bba8f49720af22037dca2384}{%
+           family={Luqman},
+           familyi={L\bibinitperiod},
+           given={Hamzah},
+           giveni={H\bibinitperiod}}}%
+        {{hash=5207b7e8e5693d55983b8c2491d54cd0}{%
+           family={Alfarraj},
+           familyi={A\bibinitperiod},
+           given={Motaz},
+           giveni={M\bibinitperiod}}}%
+        {{hash=cdbec0e11a98365653ff8a1e53680d8a}{%
+           family={Sidig},
+           familyi={S\bibinitperiod},
+           given={Ala\bibnamedelima elddin},
+           giveni={A\bibinitperiod\bibinitdelim e\bibinitperiod}}}%
+        {{hash=e7ee69540ac60631702efc18a2140998}{%
+           family={Khan},
+           familyi={K\bibinitperiod},
+           given={Ayaz\bibnamedelimb ul\bibnamedelima Hassan},
+           giveni={A\bibinitperiod\bibinitdelim u\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=2a19db7cc14d9e2bf0999d90c6aa5da0}{%
+           family={Al-Hamed},
+           familyi={A\bibinithyphendelim H\bibinitperiod},
+           given={Dina\bibnamedelima Hamed},
+           giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{ee39ffdc4a1c994346d010fe14653ef1}
+      \strng{fullhash}{cb77b1b9f6345a546f774cfb1549aefb}
+      \strng{fullhashraw}{cb77b1b9f6345a546f774cfb1549aefb}
+      \strng{bibnamehash}{cb77b1b9f6345a546f774cfb1549aefb}
+      \strng{authorbibnamehash}{cb77b1b9f6345a546f774cfb1549aefb}
+      \strng{authornamehash}{ee39ffdc4a1c994346d010fe14653ef1}
+      \strng{authorfullhash}{cb77b1b9f6345a546f774cfb1549aefb}
+      \strng{authorfullhashraw}{cb77b1b9f6345a546f774cfb1549aefb}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{4}
+      \field{month}{3}
+      \field{number}{US12243317B1}
+      \field{title}{Real-time monitoring system for personal protective equipment compliance at worksites}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \verb{urlraw}
+      \verb https://patents.google.com/patent/US12243317B1/en
+      \endverb
+      \verb{url}
+      \verb https://patents.google.com/patent/US12243317B1/en
+      \endverb
+    \endentry
+    \entry{szeliski}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=f2e556c93256e7d70895d67702e14f1a}{%
+           family={Szeliski},
+           familyi={S\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{f2e556c93256e7d70895d67702e14f1a}
+      \strng{fullhash}{f2e556c93256e7d70895d67702e14f1a}
+      \strng{fullhashraw}{f2e556c93256e7d70895d67702e14f1a}
+      \strng{bibnamehash}{f2e556c93256e7d70895d67702e14f1a}
+      \strng{authorbibnamehash}{f2e556c93256e7d70895d67702e14f1a}
+      \strng{authornamehash}{f2e556c93256e7d70895d67702e14f1a}
+      \strng{authorfullhash}{f2e556c93256e7d70895d67702e14f1a}
+      \strng{authorfullhashraw}{f2e556c93256e7d70895d67702e14f1a}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Computer Vision: Algorithms and Applications}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.1007/978-3-030-34372-9
+      \endverb
+    \endentry
+    \entry{rtsp}{report}{}{}
+      \name{author}{5}{}{%
+        {{hash=c520fc132510d84b39cdc7763de73842}{%
+           family={Schulzrinne},
+           familyi={S\bibinitperiod},
+           given={Henning},
+           giveni={H\bibinitperiod}}}%
+        {{hash=293b486a7e956afeac45290b400514a3}{%
+           family={Rao},
+           familyi={R\bibinitperiod},
+           given={Anup},
+           giveni={A\bibinitperiod}}}%
+        {{hash=f1f1a47d3dd66d52fe02ce3a6617caa0}{%
+           family={Lanphier},
+           familyi={L\bibinitperiod},
+           given={Rob},
+           giveni={R\bibinitperiod}}}%
+        {{hash=ed07b958842a8f4d3dc9a6da878ff527}{%
+           family={Westerlund},
+           familyi={W\bibinitperiod},
+           given={Magnus},
+           giveni={M\bibinitperiod}}}%
+        {{hash=1962867eea3ef80b37e8c10fcddc586a}{%
+           family={Stiemerling},
+           familyi={S\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {IETF}%
+      }
+      \strng{namehash}{0150750bbb8cb68136503c10f12bbcd0}
+      \strng{fullhash}{c7b5cfe39a8c06dc66c99be65db4eb64}
+      \strng{fullhashraw}{c7b5cfe39a8c06dc66c99be65db4eb64}
+      \strng{bibnamehash}{c7b5cfe39a8c06dc66c99be65db4eb64}
+      \strng{authorbibnamehash}{c7b5cfe39a8c06dc66c99be65db4eb64}
+      \strng{authornamehash}{0150750bbb8cb68136503c10f12bbcd0}
+      \strng{authorfullhash}{c7b5cfe39a8c06dc66c99be65db4eb64}
+      \strng{authorfullhashraw}{c7b5cfe39a8c06dc66c99be65db4eb64}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{RFC 7826}
+      \field{title}{Real-Time Streaming Protocol Version 2.0}
+      \field{type}{techreport}
+      \field{year}{2016}
+      \verb{doi}
+      \verb 10.17487/RFC7826
+      \endverb
+      \verb{urlraw}
+      \verb https://datatracker.ietf.org/doc/html/rfc7826
+      \endverb
+      \verb{url}
+      \verb https://datatracker.ietf.org/doc/html/rfc7826
+      \endverb
+    \endentry
+    \entry{coco}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{hash=08f925fe4692d130a1d7cb7d94483351}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Tsung-Yi},
+           giveni={T\bibinithyphendelim Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{fullhash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{fullhashraw}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{bibnamehash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{authorbibnamehash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{authornamehash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{authorfullhash}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \strng{authorfullhashraw}{3b7e00bc88d7aca4d4d5ddb8c252e36c}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{European Conference on Computer Vision}
+      \field{title}{Microsoft {COCO}: Common Objects in Context}
+      \field{year}{2014}
+      \verb{doi}
+      \verb 10.1007/978-3-319-10602-1_48
+      \endverb
+    \endentry
+    \entry{deepstream}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=a2fe9051fe051f819bd739ef3e340377}{%
+           family={{NVIDIA}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{fullhash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{fullhashraw}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{bibnamehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authorbibnamehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authornamehash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authorfullhash}{a2fe9051fe051f819bd739ef3e340377}
+      \strng{authorfullhashraw}{a2fe9051fe051f819bd739ef3e340377}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{DeepStream SDK: C/C++ Sample Apps Source Details}
+      \verb{urlraw}
+      \verb https://docs.nvidia.com/deepstream/text/DS_C_Sample_Apps
+      \endverb
+      \verb{url}
+      \verb https://docs.nvidia.com/deepstream/text/DS_C_Sample_Apps
+      \endverb
+    \endentry
+    \entry{efron}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=5470455fc7dceb3ccf6db38cb22a113d}{%
+           family={Efron},
+           familyi={E\bibinitperiod},
+           given={Bradley},
+           giveni={B\bibinitperiod}}}%
+        {{hash=678c48302939b4b85d5ad2d85319617a}{%
+           family={Tibshirani},
+           familyi={T\bibinitperiod},
+           given={Robert\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Chapman}%
+        {Hall/CRC}%
+      }
+      \strng{namehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{fullhash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{fullhashraw}{5c03685c9f7f37796bba48432d40df61}
+      \strng{bibnamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorbibnamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authornamehash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorfullhash}{5c03685c9f7f37796bba48432d40df61}
+      \strng{authorfullhashraw}{5c03685c9f7f37796bba48432d40df61}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{An Introduction to the Bootstrap}
+      \field{year}{1993}
+      \verb{doi}
+      \verb 10.1201/9780429246593
+      \endverb
+    \endentry
+    \entry{hernandez2014}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=82531f0c5173ef965e84d101f98cbf0a}{%
+           family={Hernández\bibnamedelima Sampieri},
+           familyi={H\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={Roberto},
+           giveni={R\bibinitperiod}}}%
+        {{hash=cda946b44fb9851bceae7fa35c71abde}{%
+           family={Fernández\bibnamedelima Collado},
+           familyi={F\bibinitperiod\bibinitdelim C\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+        {{hash=5e441489e7f536d4f82d39bf61aa6b76}{%
+           family={Baptista\bibnamedelima Lucio},
+           familyi={B\bibinitperiod\bibinitdelim L\bibinitperiod},
+           given={Pilar},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill Education}%
+      }
+      \strng{namehash}{7c7c2f335ff7edc16815d4abaab9b7e7}
+      \strng{fullhash}{ac5ca95afba2bfe4fd763edb69eda3d4}
+      \strng{fullhashraw}{ac5ca95afba2bfe4fd763edb69eda3d4}
+      \strng{bibnamehash}{ac5ca95afba2bfe4fd763edb69eda3d4}
+      \strng{authorbibnamehash}{ac5ca95afba2bfe4fd763edb69eda3d4}
+      \strng{authornamehash}{7c7c2f335ff7edc16815d4abaab9b7e7}
+      \strng{authorfullhash}{ac5ca95afba2bfe4fd763edb69eda3d4}
+      \strng{authorfullhashraw}{ac5ca95afba2bfe4fd763edb69eda3d4}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{6}
+      \field{isbn}{9781456223960}
+      \field{title}{Metodología de la investigación}
+      \field{year}{2014}
+    \endentry
+    \entry{lfpdp2025}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ece731e55a2db200c19c1d694c5b7977}{%
+           family={{Cámara de Diputados del H. Congreso de la Unión}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{ece731e55a2db200c19c1d694c5b7977}
+      \strng{fullhash}{ece731e55a2db200c19c1d694c5b7977}
+      \strng{fullhashraw}{ece731e55a2db200c19c1d694c5b7977}
+      \strng{bibnamehash}{ece731e55a2db200c19c1d694c5b7977}
+      \strng{authorbibnamehash}{ece731e55a2db200c19c1d694c5b7977}
+      \strng{authornamehash}{ece731e55a2db200c19c1d694c5b7977}
+      \strng{authorfullhash}{ece731e55a2db200c19c1d694c5b7977}
+      \strng{authorfullhashraw}{ece731e55a2db200c19c1d694c5b7977}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{20}
+      \field{month}{3}
+      \field{title}{Ley Federal de Protección de Datos Personales en Posesión de los Particulares}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \verb{urlraw}
+      \verb https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

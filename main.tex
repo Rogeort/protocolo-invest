@@ -1,0 +1,223 @@
+
+\documentclass[letterpaper,12pt,oneside]{book}
+\usepackage[top=1in, left=1.25in, right=1.25in, bottom=1in]{geometry}
+\usepackage{bachelorstitlepageUNAM}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage[colorlinks=true, linkcolor=blue, bookmarksopen=true, linktoc=all]{hyperref}
+\usepackage{bookmark}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[utf8]{inputenc}  % Suport per a accents i caràcters en espanyol
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}  % Idioma espanyol
+\usepackage{graphicx}        % Inclusió d'imatges
+\usepackage{tikz}            % Necessari per dibuixar el diagrama de peix
+\usetikzlibrary{arrows.meta} % Per millors puntes de fletxa
+\usetikzlibrary{arrows}
+\usepackage{tocloft}
+\renewcommand{\cftfigpresnum}{Figura~}
+\renewcommand{\cfttabpresnum}{Tabla~}
+\setlength{\cftfignumwidth}{5.5em}
+\setlength{\cfttabnumwidth}{5.5em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Comparto una plantilla modificada para el protocolo de investigaci\'on
+% Para usarlo \'unicamente aseg\'urate de tener la l\'inea
+% \usepackage{bachelorstitlepageUNAM} y el archivo bachelorstitlepageUNAM.sty en el mismo directorio de trabajo.
+% y los campos (sin signo %) :
+%\author{Nombre del Alumno}
+%\title{T\'itulo de la tesis}
+%\faculty{Facultad}
+%\degree{Grado que obtienes}
+%\supervisor{ Tutor}w
+%\cityandyear{Ciudad y anio}
+%\logouni{nombredelescudodelaunamsinespacios}
+%\logofac{NombreDeLaImagenDelEscudodeTuFacultadSinEspacios}
+% Para sugerencias y comentarios: DM en twitter.com/sglvgdor
+% Subir\'e mas adelante la plantilla para maestr\'ia
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\author{Ortega García Rogelio Angel\\Zavala Barrientos Francisco Adrian} 
+\title{Departamento de Ingenier\'ia Mecatr\'onica}
+\faculty{Instituto Tecnológico de Celaya}
+\degree{Ingeniero Mecatrónico}
+\supervisor{Por confirmar}
+\cityandyear{Celaya, Guanajuato, M\'exico, Diciembre 2026}
+\logouni{Escudo-UNAM}
+\logofac{Escudo-FCIENCIAS}
+
+
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[
+    backend=biber,
+    style=ieee
+]{biblatex}
+\addbibresource{bibliography.bib}
+
+\graphicspath{{./figs/}}
+\usepackage{setspace}
+\usepackage{longtable}
+\usepackage{csquotes}
+\usepackage{amssymb}
+\usetikzlibrary{positioning,shapes.geometric}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\hypersetup{citecolor=blue,urlcolor=blue}
+
+%\usepackage[round]{natbib}
+
+\begin{document}
+\frontmatter
+\maketitle
+\chapter*{}
+\addcontentsline{toc}{chapter}{Dedicatoria}
+\begin{flushright}%
+
+  \emph{Dedicatoria}\\
+  \thispagestyle{empty}
+  \textit{A leslie, pochakin at the same time.}
+\end{flushright}
+
+
+
+\chapter{Agradecimientos}
+\setstretch{1.15}
+Al instituto, docente y asesor
+
+
+\chapter{Resumen}
+\setstretch{1.15}
+La supervisión del uso correcto del Equipo de Protección Personal (EPP) en entornos industriales depende de inspecciones manuales que son puntuales y difíciles de sostener en áreas extensas. Este trabajo propone desarrollar y evaluar un prototipo de visión artificial que detecte cascos, chalecos reflectantes, lentes de protección, guantes y tapones auditivos, y que convierta esas detecciones en un porcentaje de cumplimiento según criterios visuales definidos a partir de la NOM-017-STPS-2024.
+
+El estudio es cuantitativo, aplicado y experimental, y se organiza en cuatro fases. Primero, se integra un conjunto de datos etiquetado y ampliado con aumento de datos. Segundo, se entrena un detector de la familia YOLO, basado en redes neuronales convolucionales, y se optimiza con NVIDIA TensorRT mediante ejecución en precisión reducida FP16. Tercero, el modelo se despliega en una plataforma NVIDIA Jetson que procesa video de cámaras IP por RTSP sin depender de la nube. Cuarto, una lógica de decisión determina si cada observación cumple con el EPP requerido y emite alertas o señales de bloqueo exclusivamente demostrativas.
+
+El desempeño del detector se evaluará con precisión, sensibilidad, mAP y latencia, y el cumplimiento con un indicador porcentual, comparando los resultados con una inspección manual de referencia. Se espera obtener un prototipo funcional y evidencia cuantitativa sobre el desempeño del sistema, en particular sobre los objetos pequeños, y sobre el efecto de la iluminación, la distancia y las oclusiones. Con ello se podrá determinar el error de estimación del cumplimiento, la cobertura y la capacidad de detectar incumplimientos frente a una inspección manual independiente.
+
+\noindent\textbf{Palabras clave:} Visión artificial; Equipo de protección personal; Detección de objetos; Computación en el borde; Redes neuronales convolucionales.
+
+
+
+\chapter{Abstract}
+
+Supervising the correct use of Personal Protective Equipment (PPE) in industrial environments relies on manual inspections, which are occasional and hard to sustain over large areas. This work proposes the development and evaluation of a computer vision prototype that detects helmets, reflective vests, safety glasses, gloves, and earplugs, and converts those detections into a compliance percentage under visual criteria derived from the Mexican standard NOM-017-STPS-2024.
+
+The study is quantitative, applied, and experimental, and it is organized in four phases. First, a labeled dataset is built and expanded with data augmentation. Second, a detector from the YOLO family, based on convolutional neural networks, is trained and optimized with NVIDIA TensorRT through FP16 reduced-precision inference. Third, the model is deployed on an NVIDIA Jetson platform that processes IP camera video through RTSP without relying on the cloud. Fourth, a decision logic determines whether each observation meets the required PPE and issues alerts or demonstration-only blocking signals.
+
+Detector performance will be evaluated with precision, recall, mAP, and latency, and compliance with a percentage indicator, comparing the results with a manual inspection used as a reference. The expected outcome is a working prototype and quantitative evidence on the performance of the system, particularly for small objects, and on the effect of lighting, distance, and occlusions. This will make it possible to determine the compliance estimation error, coverage and ability to detect noncompliance relative to independent manual inspection.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Computer vision; Personal protective equipment; Object detection; Edge computing; Convolutional neural networks.
+
+\tableofcontents
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{Índice de figuras}
+\newpage
+\listoftables
+\addcontentsline{toc}{chapter}{Índice de tablas}
+
+
+\chapter{Nomenclatura}
+\noindent\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
+EPP & Equipo de protección personal \\
+IA & Inteligencia artificial \\
+CNN & Red neuronal convolucional \\
+ROI & Región de interés \\
+RTSP & Protocolo de control de sesiones multimedia \\
+FPS & Fotogramas procesados por segundo \\
+FP32 / FP16 & Punto flotante de 32 / 16 bits \\
+$B_p,B_g$ & Cajas predicha y de referencia \\
+$TP,FP,FN$ & Verdaderos positivos, falsos positivos y falsos negativos \\
+$IoU$ & Intersección sobre unión \\
+$AP_k$ & Precisión promedio para la clase $k$ \\
+$mAP$ & Promedio de AP entre clases \\
+$C$ & Cumplimiento visual estimado (\%) \\
+$Q$ & Cobertura de observaciones evaluables (\%) \\
+$T$ & Latencia de extremo a extremo (ms) \\
+$d,E,\theta$ & Distancia (m), iluminancia (lx), ángulo (grados) \\
+$\tau$ & Umbral de confianza \\
+$\Delta AP$ & Diferencia de AP entre configuraciones \\
+\end{tabularx}
+\mainmatter\setstretch{1.35}
+
+\chapter*{Introducción}\markboth{Introducción}{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+La seguridad industrial exige identificar peligros y establecer medidas para reducir la exposición de las personas trabajadoras. Dentro de la jerarquía de controles, el equipo de protección personal (EPP) constituye una barrera individual que complementa, pero no reemplaza, la eliminación de peligros, la sustitución y los controles de ingeniería y administrativos \cite{niosh}. En México, la NOM-017-STPS-2024, publicada el 28 de marzo de 2025, establece requisitos de selección, uso y manejo del EPP en función de los riesgos del puesto o del área \cite{nom017}. La disponibilidad de estos elementos no demuestra por sí sola que sean utilizados durante la actividad.
+
+La observación manual permite valorar situaciones que requieren juicio humano, aunque su cobertura está condicionada por el número de supervisores y los intervalos de inspección. La visión artificial ofrece un medio complementario para registrar observaciones repetidas. Los trabajos de Nath et al. y Ahmad y Rahimi muestran la aplicabilidad de los detectores de objetos al reconocimiento de equipos de protección en construcción y manufactura \cite{nath2020,sh17}. No obstante, reconocer un objeto aislado no implica demostrar su uso adecuado: es necesario asociarlo a una persona y verificar su posición respecto de una región corporal.
+
+El problema técnico se concentra en los elementos que ocupan pocos píxeles, particularmente lentes, guantes y tapones auditivos. La distancia y el ángulo de captura, la iluminancia y la oclusión alteran la evidencia disponible; aumentar la resolución de entrada puede preservar información, pero también incrementa el costo de inferencia. La literatura sobre detección multiescala y procesamiento por regiones aporta alternativas para estudiar ese compromiso \cite{fpn,sahi}. El vacío operativo que se investigará no es la inexistencia de detectores de EPP, sino la falta de evidencia propia sobre el desempeño de las cinco clases seleccionadas, bajo las condiciones del escenario local y los recursos de cómputo del prototipo.
+
+Se propone desarrollar un detector de la familia YOLO, entrenarlo con imágenes anotadas y desplegarlo en una plataforma NVIDIA Jetson. Las cámaras IP alimentarán el procesamiento local mediante RTSP; los resultados se asociarán por persona a reglas de EPP específicas del área. Se distinguirán tres estados: conforme, no conforme e indeterminado. El procesamiento FP32 y FP16 se comparará en el mismo hardware y con los mismos datos. La referencia manual se obtendrá mediante anotación independiente; una inspección operativa separada se utilizará como línea base, evitando confundir la referencia con el método comparado.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=6mm, every node/.style={font=\small}, b/.style={draw,rounded corners,align=center,text width=2.5cm,minimum height=1cm}, >=Stealth]
+\node[b] (cam) {Cámara IP\\RTSP};
+\node[b,right=of cam] (jet) {Jetson\\YOLO};
+\node[b,right=of jet] (reg) {Asociación\\y reglas};
+\node[b,below=of reg] (out) {Registro y\\alerta de prueba};
+\node[b,below=of jet] (ref) {Referencia\\manual};
+\draw[->] (cam)--(jet); \draw[->] (jet)--(reg); \draw[->] (reg)--(out); \draw[->,dashed] (ref)--(out);
+\end{tikzpicture}
+\caption{Arquitectura conceptual del prototipo y referencia de evaluación. Elaboración propia.}
+\label{fig:arquitectura}
+\end{figure}
+
+El propósito es evaluar la viabilidad técnica y delimitar las condiciones en que el sistema puede apoyar la supervisión. No se pretende certificar el cumplimiento normativo, estimar una reducción de accidentes ni sustituir dispositivos de seguridad funcional. Este documento es un protocolo: las cantidades, condiciones y criterios de prueba propuestos deberán confirmarse antes de la ejecución. El Capítulo 1 presenta el marco de referencia; el Capítulo 2 desarrolla los fundamentos teóricos y métricas; y el Capítulo 3 establece los materiales, métodos, lugar, cronograma y resultados esperados.
+
+\input{src/chp1.tex}
+
+\input{src/chp2.tex}
+
+\input{src/chp3.tex}
+
+\printbibliography[heading=bibintoc,title={Bibliografía}]
+\appendix
+\chapter*{Apéndice}\markboth{Apéndice}{Apéndice}
+\addcontentsline{toc}{chapter}{Apéndice}
+\section*{A. Formato de registro experimental}
+\noindent\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}X@{}}\toprule
+Campo & Registro por ensayo \\\midrule
+Identificador & Sesión, secuencia, participante seudonimizado \\
+Captura & Cámara, resolución, FPS, distancia, lx, ángulo, oclusión \\
+Configuración & Modelo, versión, precisión, tamaño de entrada, umbrales \\
+Referencia & EPP requerido, estado por elemento y decisión adjudicada \\
+Salida & Estado por persona, confianza, marca de tiempo, alerta \\
+Desempeño & Latencia, FPS efectivos, fotogramas descartados, fallas \\
+Observaciones & Incidencias, desviaciones y responsable de registro \\\bottomrule
+\end{tabularx}
+\section*{B. Casos de prueba de la lógica}
+\noindent\begin{tabularx}{\linewidth}{@{}XX@{}}\toprule
+Entrada & Resultado esperado \\\midrule
+Todos los EPP obligatorios visibles y colocados & Conforme \\
+Casco ausente con cabeza claramente visible & No conforme \\
+Tapón no visible por cabello, sin otra falta conocida & Indeterminado \\
+Guante ausente confirmado y lentes ocultos & No conforme \\
+Casco sostenido en la mano & No conforme si cabeza visible \\
+Pérdida de video o inferencia vencida & Indeterminado; sin autorización de prueba \\
+Sin persona en la región & No genera evaluación \\\bottomrule
+\end{tabularx}
+\section*{C. Reproducibilidad}
+Se conservarán el manifiesto del conjunto de datos, identificadores de partición, versión de código, archivos de configuración, pesos, parámetros del motor TensorRT, semillas, versiones de dependencias y registros anonimizados. Las imágenes identificables permanecerán en almacenamiento restringido; no se adjuntarán a una publicación sin autorización.
+\chapter*{Glosario}\markboth{Glosario}{Glosario}
+\addcontentsline{toc}{chapter}{Glosario}
+\begin{description}[style=nextline]
+\item[Anotación] Registro de clase, caja y estado de visibilidad asociado a una imagen.
+\item[Conformidad visual] Estado que satisface las reglas observables definidas para el escenario, no certificación normativa.
+\item[Inferencia] Evaluación de un modelo entrenado sobre una entrada nueva.
+\item[Oclusión] Ocultamiento total o parcial de una región relevante.
+\item[Sobreajuste] Aprendizaje de características particulares del entrenamiento que no generalizan.
+\item[TensorRT] Motor de optimización e inferencia de NVIDIA.
+\item[YOLO] Familia de detectores de objetos de una etapa.
+\item[Referencia adjudicada] Etiqueta consensuada por observadores independientes tras resolver discrepancias.
+\item[Indeterminado] Estado en que la evidencia visual o la disponibilidad técnica no permiten decidir.
+\end{description}
+\end{document}

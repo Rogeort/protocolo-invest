@@ -1,0 +1,108 @@
+\chapter{Marco Teórico}
+
+Este capítulo establece los fundamentos normativos, ópticos, computacionales y estadísticos necesarios para definir el detector y su evaluación. Cada concepto se vincula con una variable o decisión de diseño del proyecto.
+
+\section{Seguridad industrial y equipo de protección personal}
+\subsection{Marco normativo y jerarquía de controles}
+La prevención de riesgos comienza por identificar los peligros asociados a la actividad. La jerarquía de controles distingue eliminación, sustitución, controles de ingeniería, administrativos y EPP \cite{niosh}. El último constituye una barrera individual y no elimina el peligro. Un sistema de visión artificial no sustituye ninguna de las medidas necesarias para proteger a la persona.
+
+La NOM-017-STPS-2024 establece obligaciones relativas a la selección, uso y manejo del EPP. En particular, los numerales 5.1 y 5.2 relacionan la identificación y análisis de riesgos con la determinación de los equipos requeridos \cite{nom017}. Por ello no se supondrá que los cinco elementos seleccionados sean obligatorios en todos los puestos; para el banco de pruebas se establecerá una lista de requisitos por escenario, sin exposición real a riesgos. La inspección visual no verifica certificación, talla, fecha de vencimiento, atenuación acústica ni integridad del equipo.
+
+\subsection{Criterios visuales de cumplimiento}
+Para cada persona se establecerán regiones anatómicas y evidencias de colocación. Un casco sobre una mesa no es evidencia de protección de la cabeza, ni un guante sostenido prueba que ambas manos estén protegidas. El significado de las etiquetas deberá permanecer constante durante entrenamiento y evaluación.
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}XX@{}}\toprule
+EPP & Evidencia visual requerida & Limitación \\\midrule
+Casco & Sobre la cabeza & No verifica resistencia ni ajuste \\
+Chaleco & Colocado en el torso & No verifica reflectancia certificada \\
+Lentes & Sobre región ocular & Reflejos, transparencia, lentes comunes \\
+Guantes & Uno en cada mano requerida & Oclusión por herramientas \\
+Tapones & Evidencia visible en cada oído requerido & Cabello, ángulo o inserción no observable \\\bottomrule
+\end{tabularx}\caption{Criterios operativos de observación; no equivalen a certificación.}\end{table}
+
+\section{Visión artificial y adquisición de imágenes}
+\subsection{Proyección y resolución efectiva}
+En una aproximación de cámara estenopeica, un punto tridimensional $(X,Y,Z)$ se proyecta como
+\begin{equation} u=f_x\frac{X}{Z}+c_x,\qquad v=f_y\frac{Y}{Z}+c_y.\end{equation}
+Aquí $f_x,f_y$ son las distancias focales expresadas en píxeles, $(c_x,c_y)$ es el centro principal y $Z$ la profundidad. Para un objeto aproximadamente frontal de altura física $h$, su altura aparente es $h_p\approx f_y h/Z$. Al duplicar la distancia se reduce aproximadamente a la mitad su dimensión lineal en píxeles y a una cuarta parte su área. Esta relación es una aproximación geométrica; la distorsión, la orientación y el desenfoque también influyen \cite{szeliski}.
+
+Si se reduce una imagen de dimensiones $W\times H$ a una entrada cuadrada de lado $S$ preservando su aspecto, el factor de escala es
+\begin{equation}s=\min(S/W,S/H),\qquad h_{\mathrm{entrada}}=s h_p.\end{equation}
+La operación de relleno no agrega información. Un tapón con pocos píxeles antes del redimensionamiento puede quedar representado por una región menor que las celdas de características de la red. El aumento de tamaño por interpolación tampoco recupera detalles ópticos que no fueron capturados. De aquí se deriva la necesidad de probar la distancia y la resolución de entrada conjuntamente.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.85]
+\draw[->] (0,0)--(10,0) node[right]{$Z$};
+\draw[thick] (1,-1.5)--(1,1.5) node[above]{Plano imagen};
+\fill (3,0) circle(2pt) node[below]{Centro óptico};
+\draw[thick,blue] (6,-1)--(6,1) node[above]{Objeto cercano};
+\draw[thick,red] (9,-1)--(9,1) node[above]{Objeto lejano};
+\draw[blue,dashed] (6,1)--(1,-.667);\draw[blue,dashed] (6,-1)--(1,.667);
+\draw[red,dotted] (9,1)--(1,-.333);\draw[red,dotted] (9,-1)--(1,.333);
+\draw[blue,very thick] (1,-.667)--(1,.667);\draw[red,very thick] (.9,-.333)--(.9,.333);
+\end{tikzpicture}\caption{Disminución del tamaño proyectado al aumentar la distancia. Elaboración propia.}\end{figure}
+
+\subsection{Captura de video y transporte}
+La cámara convierte la radiación visible en muestras digitales. La iluminancia, exposición, ganancia, velocidad de obturación y compresión afectan la señal disponible. Se registrará la iluminancia en lux en el plano de la persona; no se confundirá este dato con la intensidad de los píxeles, que depende también del ajuste de cámara. RTSP define el control de sesiones de transmisión multimedia \cite{rtsp}; no garantiza por sí solo un tiempo de entrega determinado. La pérdida de paquetes, los búferes y la decodificación pueden incrementar la edad del fotograma procesado.
+
+\subsection{Preprocesamiento y aumento de datos}
+El preprocesamiento comprende transformación de formato de color, redimensionamiento, relleno y normalización conforme al modelo utilizado. Las cajas deberán transformarse junto con la imagen. Durante entrenamiento se aplicarán transformaciones geométricas y fotométricas plausibles, por ejemplo, variación de brillo, pequeñas rotaciones y desenfoque. No se aumentará el conjunto de prueba ni se generarán ejemplos que alteren inadvertidamente el estado de cumplimiento. Las regiones de interés (ROI) permiten reducir el espacio de búsqueda, pero un recorte inadecuado puede eliminar la región auditiva o las manos.
+
+\section{Aprendizaje profundo y detección de objetos}
+\subsection{Redes neuronales convolucionales}
+Una convolución discreta de entrada $x$ con un kernel $w$ y sesgo $b$ se expresa, para un canal de salida $k$, como
+\begin{equation} y_{i,j,k}=b_k+\sum_c\sum_{m,n}w_{m,n,c,k}x_{i+m,j+n,c}.\end{equation}
+Las capas convolucionales aprenden filtros locales; las no linealidades permiten aproximar relaciones complejas y las capas con paso mayor que uno reducen la resolución espacial. Las características de niveles profundos representan patrones semánticos, mientras que los niveles de mayor resolución preservan detalles locales. La combinación multiescala mediante pirámides de características ofrece un mecanismo para aprovechar ambos tipos de información \cite{fpn}.
+
+El entrenamiento ajusta parámetros $\boldsymbol{\omega}$ para minimizar una función de pérdida. De forma esquemática,
+\begin{equation}\mathcal{L}=\lambda_b\mathcal{L}_{\mathrm{caja}}+\lambda_c\mathcal{L}_{\mathrm{clase}}+\lambda_o\mathcal{L}_{\mathrm{adicional}},\end{equation}
+donde los términos y ponderaciones dependen de la versión concreta. No se asumirá que todas las variantes de YOLO utilizan el mismo término de objetividad. El conjunto de validación permite elegir hiperparámetros sin utilizar el conjunto de prueba.
+
+\subsection{Detectores de una y dos etapas}
+Faster R-CNN utiliza una red de propuestas de región y una segunda etapa de clasificación y ajuste de cajas \cite{ren2015}. YOLO formula la detección como una predicción conjunta de cajas y clases a partir de una imagen \cite{redmon2016,redmon2016yolo9000}. El diseño de una etapa facilita una implementación de baja latencia, aunque el desempeño depende de tamaño de modelo, resolución, hardware y datos. Se seleccionará una variante compacta disponible y compatible con Jetson; se registrarán su versión exacta y licencia antes del entrenamiento.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=5mm,b/.style={draw,rounded corners,align=center,text width=2.4cm,minimum height=1.1cm,font=\small},>=Stealth]
+\node[b] (i) {Imagen\\preprocesada};\node[b,right=of i] (b) {Extracción\\de rasgos};\node[b,right=of b] (n) {Fusión\\multiescala};\node[b,below=of n] (h) {Predicción\\de cajas y clases};\node[b,left=of h] (p) {Filtrado y\\asociación};\node[b,left=of p] (r) {Decisión\\por persona};
+\draw[->] (i)--(b);\draw[->] (b)--(n);\draw[->] (n)--(h);\draw[->] (h)--(p);\draw[->] (p)--(r);
+\end{tikzpicture}\caption{Flujo conceptual de un detector de una etapa integrado al sistema.}\end{figure}
+
+\subsection{Objetos pequeños y asociación espacial}
+Los estudios sobre SAHI muestran una alternativa basada en división de imágenes en regiones para conservar el tamaño relativo de los objetos \cite{sahi}. La ventaja potencial se acompaña de más inferencias y reconciliación de cajas solapadas. El estudio usará como comparación primaria dos tamaños de entrada, conservando el mismo conjunto de datos. La categoría de objeto pequeño se establecerá a partir del área anotada en píxeles, además de reportar las clases de interés; no todos los guantes son necesariamente pequeños ni todos los cascos grandes. Las convenciones de evaluación de COCO permiten reportar desempeño por escala \cite{coco}.
+
+La asociación de EPP a una persona se realizará mediante cajas de persona y regiones corporales aproximadas. Para una detección $B_e$ y una región candidata $R_i$, se define $a_{ie}=|B_e\cap R_i|/|B_e|$. Se aceptará una asignación cuando exista una persona y región compatibles y una correspondencia espacial suficientemente clara. En caso de solapamiento ambiguo se conservará el estado indeterminado. Se evaluarán por separado los errores de detección y de asociación; la primera no garantiza la segunda.
+
+\section{Cómputo en el borde y optimización}
+\subsection{Inferencia local}
+La computación en el borde acerca el procesamiento a la fuente de datos \cite{shi2016}. En el prototipo la plataforma Jetson recibirá el flujo de la cámara, decodificará y ejecutará el detector localmente. DeepStream ofrece componentes de procesamiento de fuentes multimedia y aceleración en plataformas compatibles \cite{deepstream}. Se utilizará una cola acotada, registrando fotogramas descartados para evitar interpretar como actual una inferencia sobre una imagen antigua.
+
+\subsection{Precisión FP32 y FP16}
+FP32 y FP16 representan números en punto flotante con distinta cantidad de bits de exponente y significando. FP16 puede reducir tráfico de memoria y habilitar kernels acelerados, pero presenta menor rango y precisión. No equivale a cuantización entera INT8. TensorRT puede ejecutar operaciones en precisión reducida según configuración y compatibilidad; las operaciones sensibles pueden requerir mayor precisión \cite{tensorrt}. Por ello se compararán dos motores generados a partir de los mismos pesos y con iguales parámetros de entrada. No se atribuirá exclusivamente al formato numérico una diferencia entre frameworks distintos.
+
+\subsection{Modelo temporal del procesamiento}
+La latencia desde captura hasta decisión se descompone aproximadamente como
+\begin{equation}T=T_{\rm captura}+T_{\rm red}+T_{\rm cola}+T_{\rm dec}+T_{\rm pre}+T_{\rm inf}+T_{\rm post}+T_{\rm regla}.\end{equation}
+La suma representa un fotograma individual; el rendimiento de una tubería concurrente no es necesariamente $1/T$. Se medirá tanto $T_{\rm inf}$ como la latencia completa cuando se disponga de marcas de tiempo sincronizadas. Si la cámara no ofrece una marca confiable, se reportará explícitamente la latencia desde recepción, sin atribuirle tiempo de captura. Los FPS efectivos son $N_{\rm procesados}/\Delta t$; se registrará también la fracción descartada. El percentil 95 complementará la mediana, pues los retrasos esporádicos pueden afectar una decisión.
+
+\section{Métricas de detección y lógica de cumplimiento}
+\subsection{Correspondencia de cajas y métricas por clase}
+Una predicción se compara con la anotación de referencia mediante
+\begin{equation}IoU=\frac{|B_p\cap B_g|}{|B_p\cup B_g|}.\end{equation}
+Para una clase, umbral de IoU y confianza determinados, cada caja de referencia podrá emparejarse con una sola predicción. Las detecciones repetidas o no correspondientes se contabilizan como falsos positivos; las instancias omitidas como falsos negativos \cite{padilla2021}.
+\begin{equation}P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}.\end{equation}
+El AP integra la curva precisión-sensibilidad obtenida al variar la confianza. Para $K$ clases y umbral $u$,
+\begin{equation}mAP_u=\frac{1}{K}\sum_{k=1}^{K}AP_{k,u},\quad mAP_{50:95}=\frac{1}{10}\sum_{j=0}^{9}mAP_{0.50+0.05j}.\end{equation}
+Se reportarán AP por clase, mAP de las cinco clases de EPP y por separado el de persona. Se fijará la implementación de evaluación (incluido el método de interpolación) para reproducibilidad. La puntuación de confianza no debe interpretarse automáticamente como probabilidad calibrada; los umbrales se seleccionarán con validación.
+
+\subsection{Formalización de cumplimiento y cobertura}
+Sea $\mathcal{E}_i$ el conjunto de requisitos aplicables a la persona $i$. Cada requisito se clasifica como $s_{ij}\in\{1,0,?\}$: presente y colocado, ausencia o colocación incorrecta confirmada, o evidencia insuficiente. La decisión será
+\begin{equation}D_i=\begin{cases}0&\exists j\in\mathcal{E}_i:s_{ij}=0,\\1&\forall j\in\mathcal{E}_i:s_{ij}=1,\\?&\text{en otro caso.}\end{cases}\end{equation}
+Si no se detecta el equipo pero la región tampoco es evaluable, no se inferirá ausencia. Los requisitos bilaterales se comprobarán por lado cuando la visibilidad lo permita. Para $N$ oportunidades con persona presente, sean $n_1,n_0,n_?$ los conteos de cada estado. Se define
+\begin{equation}C=100\frac{n_1}{n_1+n_0},\qquad Q=100\frac{n_1+n_0}{N}.\label{eq:cobertura}\end{equation}
+Cuando el denominador sea cero se reportará no estimable. Para mostrar la incertidumbre asociada con la abstención se acompañará el indicador con el intervalo descriptivo $[100n_1/N,100(n_1+n_?)/N]$. En la comparación de $C$ con la referencia se usarán oportunidades comunes evaluables, informando además las abstenciones. No es un intervalo estadístico de confianza ni una medición de seguridad real.
+
+\subsection{Evaluación de la decisión y comparación estadística}
+Para la decisión de incumplimiento, se toma como positivo el caso no conforme según la referencia adjudicada. Se calculará la sensibilidad de incumplimiento contando abstenciones como incumplimientos no detectados, y la falsa autorización $FA=100N_{D=1,\,D^*=0}/N_{D^*=0}$, donde $D^*$ es la referencia. Se reportará la proporción de indeterminados también para los casos conformes. La diferencia entre IA y observación operativa se calculará en las mismas oportunidades, con intervalos de confianza por remuestreo de sesiones o participantes para no tratar fotogramas consecutivos como independientes \cite{efron}. Para comparar FP16 y FP32 se calculará $\Delta mAP=mAP_{16}-mAP_{32}$ y la diferencia pareada de latencias. Se reportarán efectos y su incertidumbre, no únicamente valores de significación.
+
+\section{Relación de la teoría con el proyecto}
+La geometría de cámara justifica variar distancia y resolución; la adquisición y exposición fundamentan el registro de iluminancia y oclusión. Las redes convolucionales y la fusión multiescala sustentan el detector. El cómputo en el borde y la precisión numérica explican la comparación de motores. Finalmente, las reglas trivalentes, cobertura y métricas de error convierten las detecciones en un resultado interpretable sin equiparar una decisión algorítmica con conformidad legal. El Capítulo 3 transforma estos fundamentos en una secuencia de pruebas controladas.
